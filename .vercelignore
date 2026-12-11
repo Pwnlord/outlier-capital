@@ -1,0 +1,8 @@
+.claude
+.DS_Store
+assets/logo-original.jpg.bak
+versions
+docs
+.git
+.gitignore
+README.md

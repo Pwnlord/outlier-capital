@@ -1,0 +1,1 @@
+(cd /Users/mac/Documents/outlier_capital/versions/outliercapital-v3 && npx -y vercel@latest deploy --prod --yes) && (cd /Users/mac/Documents/outlier_capital && npx -y vercel@latest deploy --prod --yes)

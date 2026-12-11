@@ -1,0 +1,29 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "site",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4321",
+        "--directory",
+        "/Users/mac/Documents/outlier_capital"
+      ],
+      "port": 4321
+    },
+    {
+      "name": "v4",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4324",
+        "--directory",
+        "/Users/mac/Documents/outlier_capital/versions/outliercapital-v4"
+      ],
+      "port": 4324
+    }
+  ]
+}

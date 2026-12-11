@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outlier Capital · Financial Market Intelligence and Investment Research</title>
+<meta name="description" content="Outlier Capital is a financial market intelligence and investment research firm identifying asymmetric opportunities across equities, digital assets and emerging technology before the market reprices them.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Outlier Capital · Precision in Asymmetry">
+<meta property="og:description" content="Identifying outliers before the market reprices.">
+<meta property="og:image" content="assets/logo-original.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%236A2BD9'/%3E%3Cstop offset='1' stop-color='%23E0189B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M0 18h16l10 14-10 14H0l10-14zM24 18h16l10 14-10 14H24l10-14zM48 46h16l28-24 8 8 4-30-28 7 8 7z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&family=Michroma&display=swap" rel="stylesheet">
+<script>
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('js');
+</script>
+<style>
+:root{
+  /* TradingView-style neutrals + Outlier brand accents */
+  --black:#000; --ink:#131722; --ink-2:#4C525E; --ink-3:#787B86;
+  --line:#E0E3EB; --soft:#F0F3FA; --bg:#fff;
+  --up:#089981; --down:#F23645;
+  --violet:#6A2BD9; --magenta:#E0189B; --cyan:#22C7E0;
+  --grad:linear-gradient(100deg,#7B3AF0 0%,#B12BD0 55%,#E0189B 100%);
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --head:"Figtree",-apple-system,BlinkMacSystemFont,sans-serif;
+  --body:-apple-system,BlinkMacSystemFont,"Trebuchet MS",Roboto,Ubuntu,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{font-family:var(--body);color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3,.head{font-family:var(--head);font-weight:600}
+.wrap{max-width:1280px;margin:0 auto;padding:0 32px}
+::selection{background:var(--magenta);color:#fff}
+.js [data-a],.js .ln > span{visibility:hidden}
+.g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* logo */
+.logo{display:flex;align-items:center;gap:11px}
+.logo svg{width:58px;height:26px;flex:none}
+.logo span{font-family:"Michroma",var(--head);font-size:12px;line-height:1.15;letter-spacing:.5px;transition:color .4s}
+
+/* buttons */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--head);font-weight:600;font-size:16px;height:52px;padding:0 28px;border:0;border-radius:999px;transition:background .3s,color .3s,transform .3s}
+.btn svg{width:18px;height:18px;transition:transform .4s var(--ease)}
+.btn:hover svg{transform:translateX(3px)}
+.slant{border-radius:12px 22px 12px 12px;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%);padding-right:38px}
+.btn-white{background:#fff;color:var(--black)}
+.btn-white:hover{background:#E9E0FF}
+.btn-black{background:var(--black);color:#fff}
+.btn-black:hover{background:#2A2E39}
+.btn-grad{background:var(--grad);color:#fff}
+.btn-grad:hover{filter:brightness(1.08)}
+.link{font-family:var(--head);font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.link svg{width:16px;height:16px;transition:transform .4s var(--ease)}
+.link:hover svg{transform:translateX(3px)}
+.magnetic{will-change:transform}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:50;color:#fff;transition:background .4s,color .4s,box-shadow .4s,transform .5s var(--ease)}
+.nav .logo span{color:#fff}
+.nav.dim{background:rgba(0,0,0,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+.nav.light{background:rgba(255,255,255,.86);backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.nav.light .logo span{color:var(--ink)}
+.nav.hide{transform:translateY(-100%)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:24px}
+.nav ul{display:flex;gap:4px;list-style:none;font-family:var(--head);font-weight:600;font-size:15px}
+.nav ul a{padding:8px 14px;border-radius:999px;transition:background .3s}
+.nav ul a:hover{background:rgba(255,255,255,.12)}
+.nav.light ul a:hover{background:var(--soft)}
+.nav .btn{height:38px;padding:0 18px;font-size:14px;background:#fff;color:var(--black)}
+.nav.light .btn{background:var(--black);color:#fff}
+.progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--grad);transform-origin:0 50%;transform:scaleX(0)}
+.menu-btn{display:none;background:none;border:0;width:44px;height:44px;position:relative}
+.menu-btn span{position:absolute;left:11px;width:22px;height:2px;background:currentColor;border-radius:2px;transition:transform .4s var(--ease),top .4s var(--ease)}
+.menu-btn span:first-child{top:17px}.menu-btn span:last-child{top:25px}
+.nav.open .menu-btn span:first-child{top:21px;transform:rotate(45deg)}
+.nav.open .menu-btn span:last-child{top:21px;transform:rotate(-45deg)}
+
+/* hero */
+.hero{position:relative;background:var(--black);color:#fff;min-height:100svh;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:clamp(130px,20vh,200px) 0 0}
+.stars{position:absolute;inset:0;background-image:radial-gradient(1px 1px at 20px 30px,rgba(255,255,255,.7),transparent),radial-gradient(1px 1px at 120px 80px,rgba(255,255,255,.5),transparent),radial-gradient(1.5px 1.5px at 200px 150px,rgba(255,255,255,.6),transparent),radial-gradient(1px 1px at 300px 60px,rgba(255,255,255,.4),transparent),radial-gradient(1px 1px at 360px 200px,rgba(255,255,255,.5),transparent);background-size:400px 260px;opacity:.55;animation:twinkle 6s ease-in-out infinite alternate}
+@keyframes twinkle{to{opacity:.25}}
+.hero-in{position:relative;z-index:2;padding:0 24px}
+.pill-tag{display:inline-flex;align-items:center;gap:8px;font-family:var(--head);font-weight:600;font-size:13px;color:#D9D3E8;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);padding:7px 14px 7px 10px;border-radius:999px}
+.pill-tag i{width:8px;height:8px;border-radius:50%;background:var(--magenta);box-shadow:0 0 0 4px rgba(224,24,155,.25)}
+.hero h1{font-size:clamp(42px,6.6vw,88px);line-height:1.02;letter-spacing:-.035em;margin-top:26px}
+.ln{display:block;overflow:hidden;padding-bottom:.06em}
+.ln > span{display:inline-block;will-change:transform}
+.hero p{font-size:clamp(17px,1.6vw,20px);color:#B2B5BE;margin:22px auto 0;max-width:560px}
+.hero .ctas{display:flex;align-items:center;justify-content:center;gap:26px;margin-top:36px;flex-wrap:wrap}
+.hero .note{font-size:13px;color:#787B86;margin-top:14px}
+.horizon{position:relative;z-index:1;width:100%;flex:1;min-height:260px;margin-top:40px;pointer-events:none}
+.planet{position:absolute;left:50%;top:60px;width:240vw;height:240vw;max-width:3600px;max-height:3600px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 50% 0%,#24104A 0%,#0B0418 12%,#000 30%);box-shadow:0 -2px 0 0 rgba(210,140,255,.9),0 -10px 40px rgba(224,24,155,.55),0 -40px 140px rgba(123,58,240,.55),inset 0 20px 60px rgba(176,43,208,.35)}
+.sun{position:absolute;left:50%;top:60px;width:520px;height:220px;transform:translate(-50%,-50%);background:radial-gradient(ellipse at center,rgba(255,255,255,.95) 0%,rgba(255,190,240,.6) 10%,rgba(224,24,155,.35) 30%,rgba(123,58,240,.12) 55%,transparent 70%);filter:blur(2px)}
+.flare{position:absolute;left:50%;top:60px;width:2px;height:180px;transform:translate(-50%,-50%);background:linear-gradient(transparent,rgba(255,255,255,.8),transparent);filter:blur(1px)}
+.flare.h{width:420px;height:2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent)}
+.scroll-cue{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);z-index:3;color:#787B86}
+.scroll-cue svg{width:22px;height:22px;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+
+/* sections */
+section{padding:80px 0}
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:32px}
+.sh h2{font-size:clamp(28px,3vw,36px);letter-spacing:-.02em;display:inline-flex;align-items:center;gap:6px}
+.sh h2 svg{width:26px;height:26px;transition:transform .4s var(--ease)}
+.sh h2:hover svg{transform:translateX(4px)}
+.sh .sub{color:var(--ink-3);font-size:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px}
+
+/* about */
+.about{padding-top:80px}
+.statement{font-family:var(--head);font-weight:600;font-size:clamp(28px,3.6vw,48px);line-height:1.18;letter-spacing:-.025em;max-width:1100px;margin-top:8px}
+.statement .w{display:inline-block}
+.js .statement .w{opacity:.15}
+.statement em{font-style:normal}
+.sig{display:flex;align-items:center;gap:16px;margin-top:44px;padding-top:28px;border-top:1px solid var(--line);flex-wrap:wrap}
+.sig svg{width:50px;height:22px}
+.sig b{font-family:var(--head);font-size:18px}
+.sig span{color:var(--ink-3);font-size:15px;margin-left:auto}
+
+/* coverage */
+.coverage{background:var(--soft)}
+.tabbar{position:relative;display:inline-flex;max-width:100%;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px;margin-bottom:22px;box-shadow:0 10px 30px -22px rgba(19,23,34,.35)}
+.tabs{position:relative;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab-ind{position:absolute;left:0;top:0;height:100%;width:0;border-radius:999px;background:var(--ink);transition:transform .55s var(--ease),width .55s var(--ease);overflow:hidden;pointer-events:none}
+.tab-ind .tp{position:absolute;left:14px;right:14px;bottom:5px;height:2px;border-radius:2px;background:var(--grad);transform-origin:0 50%;transform:scaleX(0)}
+.tab{position:relative;z-index:1;flex:none;display:inline-flex;align-items:center;gap:8px;border:0;background:none;font-family:var(--head);font-weight:600;font-size:15px;color:var(--ink-2);height:44px;padding:0 20px;border-radius:999px;transition:color .35s}
+.tab i{font-style:normal;font-size:12px;font-weight:700;color:var(--ink-3);transition:color .35s}
+.tab:hover{color:var(--ink)}
+.tab.on{color:#fff}
+.tab.on i{color:#F48BD0}
+.cv-card{position:relative;display:grid;grid-template-columns:1fr 1.15fr;gap:0;padding:0;min-height:380px;overflow:hidden;box-shadow:0 30px 60px -40px rgba(19,23,34,.35)}
+.cv-left{position:relative;padding:48px 44px;display:flex;flex-direction:column;overflow:hidden}
+.cv-left .big{position:absolute;right:28px;bottom:-56px;font-family:var(--head);font-weight:700;font-size:200px;line-height:1;letter-spacing:-.04em;color:var(--soft);pointer-events:none}
+#cvText{position:relative;display:flex;flex-direction:column;flex:1}
+.cv-card .n{display:inline-flex;align-items:center;gap:10px;font-family:var(--head);font-weight:700;font-size:13px;color:var(--magenta);letter-spacing:.6px;text-transform:uppercase}
+.cv-card .n::before{content:"";width:22px;height:2px;border-radius:2px;background:var(--grad)}
+.cv-card h3{font-size:clamp(28px,2.8vw,38px);line-height:1.1;letter-spacing:-.025em;margin:14px 0 14px}
+.cv-card p{color:var(--ink-2);font-size:17px;max-width:420px}
+.cv-card .go{margin-top:auto;padding-top:28px;color:var(--violet)}
+.cv-right{position:relative;margin:10px;border-radius:16px;padding:34px;display:flex;align-items:center;background:linear-gradient(140deg,#F6F0FF 0%,#FBF4FB 55%,#FFF1F8 100%);overflow:hidden}
+.cv-right::before{content:"";position:absolute;inset:-20% -20% auto 30%;height:420px;background-image:radial-gradient(rgba(123,58,240,.18) 1.3px,transparent 1.5px);background-size:16px 16px;transform:rotate(-12deg);mask-image:radial-gradient(ellipse,#000 15%,transparent 65%);-webkit-mask-image:radial-gradient(ellipse,#000 15%,transparent 65%);pointer-events:none}
+.cv-bar{position:absolute;left:0;right:0;top:0;height:3px;background:var(--grad);transform-origin:0 50%;transform:scaleX(0);z-index:2}
+.tiles{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;width:100%}
+.tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding:20px;border-radius:16px;border:1px solid rgba(123,58,240,.12);background:rgba(255,255,255,.88);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 14px 30px -24px rgba(62,18,117,.45);transition:transform .5s var(--ease),box-shadow .5s var(--ease),border-color .3s}
+.tile:hover{transform:translateY(-4px);border-color:rgba(123,58,240,.3);box-shadow:0 24px 40px -24px rgba(62,18,117,.5)}
+.tile .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-family:var(--head);font-weight:700;font-size:12px;letter-spacing:.3px;color:#fff;flex:none;background:var(--grad);box-shadow:0 8px 18px -8px rgba(176,43,208,.6)}
+.tile:nth-child(2) .ic{background:linear-gradient(135deg,#131722,#3A2A5E)}
+.tile:nth-child(3) .ic{background:linear-gradient(135deg,#7B3AF0,#5B6CFF)}
+.tile:nth-child(4) .ic{background:linear-gradient(135deg,#E0189B,#FF6A88)}
+.tile b{display:block;font-family:var(--head);font-size:16px;line-height:1.25}
+.tile span{display:block;font-size:13px;color:var(--ink-3);margin-top:3px}
+.tile .ar{position:absolute;top:18px;right:18px;width:18px;height:18px;color:var(--ink-3);opacity:0;transform:translate(-4px,4px);transition:opacity .4s,transform .4s var(--ease)}
+.tile:hover .ar{opacity:1;transform:none}
+
+/* reports: a short shelf that sends readers to the full PDF on LinkedIn.
+   Brand purple and white carry the section; green/red appear only where they mean up/down. */
+.reports{background:#fff;--lav:#F5F1FE;--lav-2:#EDE6FD;--lav-ink:#5B21C9}
+.rp-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.rp-head p{color:var(--ink-2);font-size:16px;max-width:540px;margin-top:8px}
+.li-link{display:inline-flex;align-items:center;gap:10px;height:42px;padding:0 16px 0 6px;border-radius:999px;border:1px solid var(--line);font-family:var(--head);font-weight:600;font-size:14px;color:var(--ink);transition:border-color .3s,background .3s;white-space:nowrap}
+.li-link:hover{border-color:#0A66C2;background:#F3F8FD}
+.li-link i{width:30px;height:30px;border-radius:50%;background:#0A66C2;color:#fff;display:grid;place-items:center}
+.li-link i svg{width:15px;height:15px}
+.rp-ledger{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:28px 0 24px;border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
+.rp-ledger div{padding:14px 20px 14px 0}
+.rp-ledger div+div{padding-left:20px;border-left:1px solid var(--line)}
+.rp-ledger b{display:block;font-family:var(--head);font-weight:700;font-size:24px;letter-spacing:-.02em;line-height:1.15;font-variant-numeric:tabular-nums}
+.rp-ledger b.ok{color:var(--up)}
+.rp-ledger b small{font-size:14px;color:var(--ink-3);font-weight:600;letter-spacing:0}
+.rp-ledger span{display:block;font-size:13px;color:var(--ink-3);margin-top:2px;white-space:nowrap}
+.rp-filters{display:flex;gap:8px;margin-bottom:18px;overflow-x:auto;scrollbar-width:none}
+.rp-filters::-webkit-scrollbar{display:none}
+.rp-f{flex:none;height:36px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:#fff;font-family:var(--head);font-weight:600;font-size:14px;color:var(--ink-2);transition:all .3s}
+.rp-f span{color:var(--ink-3);font-weight:500;margin-left:4px}
+.rp-f:hover{border-color:var(--violet);color:var(--violet)}
+.rp-f.on{background:var(--violet);border-color:var(--violet);color:#fff}
+.rp-f.on span{color:#D9CCFB}
+.rp-f:focus-visible,.rf a:focus-visible,.rk a:focus-visible,.rp-arrows button:focus-visible,.rk-end:focus-visible{outline:2px solid var(--violet);outline-offset:3px}
+.tk{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;font-weight:700;letter-spacing:.4px;color:var(--ink);background:var(--soft);padding:4px 8px;border-radius:6px}
+.mk{font-size:12.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stance{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:5px;font-family:var(--head);font-weight:700;font-size:12px;padding:4px 10px 4px 8px;border-radius:999px;white-space:nowrap}
+.stance svg{width:9px;height:9px}
+.stance.bear{color:#C91F37;background:#FDECEE}
+.stance.bull{color:#067A66;background:#E6F5F2}
+.rc-top{display:flex;align-items:center;gap:8px;min-width:0}
+.ok{color:var(--up)}.no{color:var(--down)}
+
+/* the document: a designed cover page in house style, or the real PDF cover when one is supplied */
+.pp{position:relative;background:#fff;border:1px solid var(--lav-2);border-radius:6px;padding:1.5em 1.5em 1.2em;display:flex;flex-direction:column;box-shadow:0 22px 40px -26px rgba(64,24,140,.45);transition:transform .6s var(--ease)}
+.pp:before{content:"";position:absolute;left:0;right:0;bottom:0;height:100%;border:1px solid var(--lav-2);border-radius:6px;background:#fff;z-index:-1;transform:translateY(7px) scaleX(.94)}
+.pp-top{display:flex;justify-content:space-between;align-items:center;font-family:"Michroma",var(--head);font-size:.58em;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.pp-top b{display:inline-flex;align-items:center;gap:.6em;color:var(--ink);font-weight:400;white-space:nowrap}
+.pp-top b svg{width:2.6em;height:1.2em}
+.pp-kind{display:flex;align-items:center;gap:.7em;margin-top:2.2em;font-family:var(--head);font-weight:700;font-size:.66em;letter-spacing:.14em;text-transform:uppercase;color:var(--violet)}
+.pp-kind:before{content:"";width:2.2em;height:2px;background:var(--grad)}
+.pp-co{font-family:var(--head);font-weight:600;font-size:1.6em;line-height:1.08;letter-spacing:-.02em;color:var(--ink);margin-top:.45em}
+.pp-tk{font-size:.72em;color:var(--ink-3);margin-top:.5em}
+.pp-lines{display:grid;gap:.55em;margin-top:1.6em}
+.pp-lines i{display:block;height:.42em;border-radius:3px;background:var(--lav)}
+.pp-lines i:nth-child(2){width:92%}.pp-lines i:nth-child(3){width:96%}.pp-lines i:nth-child(4){width:64%}
+.pp-chart{display:flex;align-items:flex-end;gap:.35em;height:3em;margin-top:1.4em;padding-bottom:.2em;border-bottom:1px solid var(--lav-2)}
+.pp-chart i{flex:1;border-radius:2px 2px 0 0;background:var(--violet);opacity:.14}
+.pp-chart i:last-child{opacity:1;background:var(--grad)}
+.pp-foot{display:flex;justify-content:space-between;margin-top:auto;padding-top:1.2em;font-size:.66em;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.pp-img{display:block;width:100%;border-radius:6px;border:1px solid var(--lav-2);box-shadow:0 22px 40px -26px rgba(64,24,140,.45);transition:transform .6s var(--ease);object-fit:cover;object-position:top}
+
+/* featured: the newest report in view, cover beside the story */
+.rf{display:grid;grid-template-columns:300px minmax(0,1fr);grid-template-areas:"cover head" "cover main";overflow:hidden;transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rf-cover{grid-area:cover;display:flex;align-items:center;justify-content:center;padding:30px 44px 38px;background:var(--lav);isolation:isolate;overflow:hidden}
+.rf-cover .pp,.rf-cover .pp-img{width:100%;aspect-ratio:3/4;font-size:10.5px}
+.rf-cover:hover .pp,.rf-cover:hover .pp-img{transform:translateY(-5px) rotate(-.6deg)}
+.rf-head{grid-area:head;padding:30px 36px 0}
+.rf-main{grid-area:main;display:flex;flex-direction:column;padding:0 36px 28px}
+.rf-eyebrow{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--ink-3);margin-bottom:14px}
+.rf-eyebrow b{font-family:var(--head);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--violet)}
+.rf h3{font-size:clamp(26px,2.6vw,32px);letter-spacing:-.025em;line-height:1.1;margin-top:12px}
+.rf-t{font-family:var(--head);font-weight:600;font-size:16px;color:var(--ink-3);margin-top:4px}
+.rf-x{font-size:15.5px;line-height:1.6;color:var(--ink-2);margin-top:12px;max-width:64ch;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.rf-perf{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:28px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.rf-perf .rc-res{grid-row:span 2;flex-direction:column;align-items:flex-start;gap:6px}
+.rc-res{display:flex;align-items:center;gap:10px}
+.rc-res b{font-family:var(--head);font-size:34px;font-weight:700;letter-spacing:-.025em;line-height:1;font-variant-numeric:tabular-nums}
+.rc-res span{font-size:13px;color:var(--ink-3);white-space:nowrap}
+.verdict{display:inline-flex;align-items:center;gap:6px;font-family:var(--head);font-weight:600;font-size:12.5px;color:var(--ink-2)!important;white-space:nowrap}
+.verdict svg{width:15px;height:15px}
+.verdict i{width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 0 3px #fff,0 0 0 4px currentColor}
+.verdict.ok i{color:var(--up)}.verdict.no i{color:var(--down)}
+/* price track: hatched band = target, hollow dot = price at report, solid dot = latest */
+.trk{position:relative;height:26px;margin:0 2px}
+.trk:before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--line)}
+.trk i{position:absolute;top:50%;display:block}
+.trk-tgt{height:16px;margin-top:-8px;border-radius:4px;border:1px dashed #A9AEBC;background:repeating-linear-gradient(135deg,rgba(19,23,34,.07) 0 2px,transparent 2px 6px)}
+.trk-mv{height:3px;margin-top:-1.5px;border-radius:2px;background:currentColor;transform-origin:var(--o,left);transition:transform 1.1s var(--ease) .35s}
+.js .rf:not(.in) .trk-mv{transform:scaleX(0)}
+.trk-ref,.trk-last{width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%}
+.trk-ref{background:#fff;border:2px solid var(--ink)}
+.trk-last{background:currentColor;box-shadow:0 0 0 4px #fff,0 0 0 5px currentColor}
+.rc-m{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:4px}
+.rc-m div:nth-child(2){text-align:center}.rc-m div:last-child{text-align:right}
+.rc-m dt{font-size:11.5px;color:var(--ink-3)}
+.rc-m dd{font-family:var(--head);font-size:15px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink)}
+.rc-m small{display:none}
+.rf-cta{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:auto;padding-top:22px}
+.rf-go{height:48px;padding:0 22px 0 16px;font-size:15px}
+.rf-go svg{width:18px;height:18px}
+.rf-go:hover svg{transform:none}
+.rf-up,.rk-up{font-family:var(--head);font-weight:600;font-size:14px;color:var(--violet);display:inline-flex;align-items:center;gap:6px}
+.rf-up svg,.rk-up svg{width:15px;height:15px;transition:transform .4s var(--ease)}
+.rf-up:hover svg,.rk-up:hover svg{transform:translate(2px,-2px)}
+.rf-meta{font-size:12.5px;color:var(--ink-3)}
+
+/* the shelf: one swipeable row */
+.rp-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:34px 0 14px}
+.rp-bar h3{font-size:19px;letter-spacing:-.01em}
+.rp-bar h3 span{font-family:var(--body);font-weight:400;font-size:14px;color:var(--ink-3);margin-left:8px}
+.rp-arrows{display:flex;gap:8px}
+.rp-arrows button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;color:var(--ink);transition:border-color .3s,color .3s,opacity .3s}
+.rp-arrows button svg{width:18px;height:18px}
+.rp-arrows button:first-child svg{transform:rotate(180deg)}
+.rp-arrows button:hover:not(:disabled){border-color:var(--violet);color:var(--violet)}
+.rp-arrows button:disabled{opacity:.35;cursor:default}
+.rp-row{--gap:16px;display:flex;gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;padding:6px 2px 26px;margin:-6px -2px -20px}
+.rp-row::-webkit-scrollbar{display:none}
+.rk{position:relative;flex:0 0 calc((100% - var(--gap) * 3) / 4);scroll-snap-align:start;display:flex;flex-direction:column;overflow:hidden;transition:transform .5s var(--ease),box-shadow .5s var(--ease),border-color .3s,opacity .6s var(--ease)}
+.rk:hover{transform:translateY(-4px);border-color:#D6CBF5;box-shadow:0 22px 40px -28px rgba(64,24,140,.4)}
+.js .rk,.js .rf{opacity:0;transform:translateY(20px)}
+.js .rk.in,.js .rf.in{opacity:1;transform:none}
+.js .rk.in:hover{transform:translateY(-4px)}
+.rk-cover{height:128px;padding:20px 22px 0;background:var(--lav);display:flex;justify-content:center;overflow:hidden;isolation:isolate}
+.rk-cover .pp,.rk-cover .pp-img{width:78%;height:190px;font-size:9.5px;flex:none}
+.rk-cover .pp:before{display:none}
+.rk:hover .rk-cover .pp,.rk:hover .rk-cover .pp-img{transform:translateY(-5px)}
+.rk-body{display:flex;flex-direction:column;flex:1;padding:16px 18px 14px}
+.rk h3{font-size:18px;letter-spacing:-.015em;margin-top:12px;line-height:1.2}
+.rk-go:after{content:"";position:absolute;inset:0;z-index:1}
+.rk-t{font-family:var(--head);font-weight:600;font-size:13.5px;color:var(--ink-3);margin-top:2px}
+.rk-x{font-size:13.5px;line-height:1.5;color:var(--ink-2);margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rk-perf{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:12px;font-size:12.5px;color:var(--ink-3)}
+.rk-perf b{font-family:var(--head);font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}
+.rk-perf .verdict{margin-left:auto;font-size:12px}
+.rk-up{position:relative;z-index:2;font-size:12.5px;margin-top:8px}
+.rk-up svg{width:13px;height:13px}
+.rk-f{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--ink-3)}
+.rk-body>*:nth-last-child(2){margin-bottom:14px}
+.rk-read{font-family:var(--head);font-weight:600;font-size:13.5px;color:var(--violet);display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.rk-read svg{width:14px;height:14px;transition:transform .4s var(--ease)}
+.rk:hover .rk-read svg{transform:translate(2px,-2px)}
+/* last stop on the shelf: the full archive on LinkedIn */
+.rk-end{flex:0 0 calc((100% - var(--gap) * 3) / 4);scroll-snap-align:start;display:flex;flex-direction:column;justify-content:space-between;padding:22px 20px 18px;border-radius:16px;background:var(--lav);border:1px solid var(--lav-2);transition:background .3s,border-color .3s}
+.rk-end:hover{background:var(--lav-2);border-color:#D6CBF5}
+.rk-end i{width:42px;height:42px;border-radius:50%;background:#0A66C2;color:#fff;display:grid;place-items:center}
+.rk-end i svg{width:19px;height:19px}
+.rk-end b{display:block;font-family:var(--head);font-weight:600;font-size:19px;letter-spacing:-.015em;line-height:1.2;margin-top:auto}
+.rk-end span{display:block;font-size:13.5px;color:var(--ink-2);margin-top:6px}
+.rk-end em{font-style:normal;font-family:var(--head);font-weight:600;font-size:13.5px;color:var(--violet);display:inline-flex;align-items:center;gap:5px;margin-top:16px}
+.rk-end em svg{width:14px;height:14px}
+.rp-note{margin-top:20px;font-size:12.5px;color:var(--ink-3);text-align:center}
+.rp-empty{color:var(--ink-3);font-size:15px;padding:30px 0}
+@media (max-width:1024px){
+  .rk,.rk-end{flex-basis:calc((100% - var(--gap) * 2) / 3)}
+  .rf{grid-template-columns:240px minmax(0,1fr)}
+  .rf-cover{padding:26px 30px 32px}
+  .rf-head{padding:26px 28px 0}.rf-main{padding:0 28px 24px}
+}
+/* phone: its own composition, not the desktop squeezed */
+@media (max-width:760px){
+  .rp-head{flex-direction:column;align-items:flex-start;gap:14px}
+  .rp-head p{font-size:15px}
+  .rp-ledger{display:flex;overflow-x:auto;scrollbar-width:none;margin:22px -18px 18px;padding:0 18px;border-top-color:var(--line)}
+  .rp-ledger::-webkit-scrollbar{display:none}
+  .rp-ledger div{flex:none;padding:12px 16px 12px 0}
+  .rp-ledger div+div{padding-left:16px}
+  .rp-ledger b{font-size:20px}
+  .rp-ledger span{font-size:12px}
+  .rp-filters{margin:0 -18px 14px;padding:0 18px}
+  .rf{grid-template-columns:76px minmax(0,1fr);grid-template-areas:"cover head" "main main";column-gap:14px;padding:18px 16px 18px}
+  .rf-cover{padding:0;background:none;align-items:flex-start;overflow:visible}
+  .rf-cover .pp,.rf-cover .pp-img{font-size:3.4px;border-radius:4px;box-shadow:0 10px 20px -12px rgba(64,24,140,.5)}
+  .rf-cover .pp:before{display:none}
+  .rf-head{padding:0;min-width:0}
+  .rf-eyebrow{margin-bottom:8px;gap:8px;font-size:12px}
+  .rf-eyebrow b{font-size:11px}
+  .rf h3{font-size:23px;margin-top:8px}
+  .rf-t{font-size:14px}
+  .rf-main{padding:0}
+  .rf-x{font-size:15px;margin-top:14px}
+  .rf-perf{grid-template-columns:1fr;row-gap:8px}
+  .rf-perf .rc-res{grid-row:auto;flex-direction:row;align-items:center}
+  .rf-perf .rc-res .verdict{margin-left:auto}
+  .rc-res b{font-size:28px}
+  .rf-cta{flex-direction:column;align-items:stretch;gap:12px;padding-top:18px}
+  .rf-go{width:100%}
+  .rf-up{justify-content:center}
+  .rf-meta{text-align:center}
+  .rp-bar{margin:28px 0 12px}
+  .rp-arrows{display:none}
+  .rp-row{--gap:12px;margin:-6px -18px -20px;padding:6px 18px 26px;scroll-padding-left:18px}
+  .rk,.rk-end{flex-basis:78%}
+  .rk-cover{height:112px}
+}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.step{padding:26px 24px 28px;position:relative;overflow:hidden;transition:border-color .3s,transform .5s var(--ease),box-shadow .5s}
+.step:hover{transform:translateY(-4px);box-shadow:0 24px 40px -28px rgba(19,23,34,.35);border-color:#C9CDD8}
+.step .n{font-family:var(--head);font-weight:700;font-size:15px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--ink);transition:background .4s,color .4s}
+.step.lit .n{background:var(--ink);color:#fff}
+.step h3{font-size:19px;margin:20px 0 6px;letter-spacing:-.01em}
+.step p{color:var(--ink-2);font-size:15px}
+.step::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--grad);transform:scaleX(0);transform-origin:0 50%;transition:transform .8s var(--ease)}
+.step.lit::after{transform:scaleX(1)}
+
+/* research */
+.ideas{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.idea{display:block;transition:transform .5s var(--ease)}
+.idea .img{aspect-ratio:16/10;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--soft)}
+.idea .img img{width:100%;height:100%;object-fit:cover;object-position:center 12%;transition:transform 1.2s var(--ease)}
+.idea:hover .img img{transform:scale(1.06)}
+.idea h3{font-size:17px;line-height:1.35;margin:14px 0 6px;transition:color .3s}
+.idea:hover h3{color:var(--violet)}
+.idea p{font-size:14px;color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.idea .by{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;color:var(--ink-3)}
+.idea .by i{width:20px;height:20px;border-radius:50%;background:var(--grad);flex:none}
+.idea .by .t{margin-left:auto;font-size:11px;font-weight:600;color:var(--ink-2);background:var(--soft);padding:3px 8px;border-radius:4px;text-transform:uppercase;letter-spacing:.4px}
+
+/* connect */
+.connect{position:relative;background:var(--black);color:#fff;overflow:hidden;text-align:center;padding:150px 0 120px}
+.connect .planet{top:auto;bottom:-10px;transform:translate(-50%,100%) rotate(180deg);box-shadow:0 -2px 0 0 rgba(210,140,255,.7),0 -10px 40px rgba(224,24,155,.45),0 -40px 140px rgba(123,58,240,.45)}
+.connect .glowtop{position:absolute;left:50%;top:-120px;width:900px;height:300px;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(123,58,240,.35),transparent 65%)}
+.connect .wrap{position:relative}
+.connect h2{font-size:clamp(38px,5vw,64px);letter-spacing:-.035em;line-height:1.04}
+.connect p.sub{color:#B2B5BE;font-size:18px;margin:16px auto 0;max-width:520px}
+.form{max-width:520px;margin:34px auto 0}
+.form .in{display:flex;gap:6px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:6px;transition:border-color .3s,box-shadow .3s}
+.form .in:focus-within{border-color:#B98BFF;box-shadow:0 0 0 4px rgba(123,58,240,.25)}
+.form input{flex:1;min-width:0;background:none;border:0;padding:0 18px;font:500 16px var(--body);color:#fff;outline:none}
+.form input::placeholder{color:#787B86}
+.form .btn{height:46px}
+.form .msg{font-size:14px;margin-top:12px;min-height:21px;color:#7FE3F2;font-weight:600}
+.form .msg.err{color:#FF8FA3}
+.channels{display:flex;justify-content:center;gap:12px;margin-top:40px;flex-wrap:wrap}
+.channel{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 20px 0 8px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);font-family:var(--head);font-weight:600;font-size:15px;transition:background .3s,border-color .3s}
+.channel:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3)}
+.channel .ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1)}
+.channel.mail .ic{background:var(--grad)}
+.channel svg{width:17px;height:17px}
+.enq{margin-top:22px;font-size:14px;color:#787B86}
+
+/* footer */
+footer{background:var(--black);color:#9598A1;border-top:1px solid #1E222D;padding:40px 0 32px}
+footer .logo span{color:#fff}
+.ft{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding-bottom:28px;border-bottom:1px solid #1E222D}
+footer ul{display:flex;gap:24px;list-style:none;font-family:var(--head);font-weight:600;font-size:14px;flex-wrap:wrap}
+footer ul a:hover{color:#fff}
+.disclaimer{font-size:12px;line-height:1.65;color:#6A6D78;max-width:920px;margin-top:24px}
+.fb{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:14px;font-size:12px;color:#6A6D78}
+
+/* responsive */
+@media (max-width:1024px){
+  .cv-card{grid-template-columns:1fr}
+  .cv-left{padding:36px 32px 28px}
+  .cv-left .big{font-size:150px;bottom:-40px}
+  .steps{grid-template-columns:1fr 1fr}
+  .ideas{grid-template-columns:repeat(3,minmax(280px,1fr));overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -32px;padding:0 32px 8px;scrollbar-width:none}
+  .ideas::-webkit-scrollbar{display:none}
+  .idea{scroll-snap-align:start}
+}
+@media (max-width:760px){
+  .li-link{height:38px;font-size:13px}
+  .wrap{padding:0 18px}
+  .nav ul,.nav .btn{display:none}
+  .menu-btn{display:block}
+  .nav.open{background:#fff;color:var(--ink)}
+  .nav.open .logo span{color:var(--ink)}
+  .nav.open ul{display:flex;flex-direction:column;position:absolute;top:68px;left:0;right:0;background:#fff;padding:6px 18px 22px;box-shadow:0 20px 30px -20px rgba(19,23,34,.3)}
+  .nav.open ul a{display:block;padding:14px 0;border-radius:0;border-bottom:1px solid var(--line);font-size:17px}
+  .nav.open ul a:hover{background:none}
+  .hero{padding-top:118px}
+  .hero h1{letter-spacing:-.03em}
+  .hero .ctas{gap:18px;margin-top:30px}
+  .horizon{min-height:200px;margin-top:20px}
+  .sun{width:340px;height:160px}
+  section{padding:48px 0}
+  .about{padding-top:48px}
+  .sh{flex-direction:column;align-items:flex-start;gap:6px;margin-bottom:22px}
+  .sh h2{white-space:nowrap}
+  .statement{letter-spacing:-.02em}
+  .sig span{margin-left:0}
+  .tabbar{display:flex;border-radius:16px;margin-left:-2px;margin-right:-2px}
+  .tab{padding:0 16px;height:42px}
+  .cv-left{padding:26px 22px 8px}
+  .cv-left .big{display:none}
+  .cv-card h3{font-size:26px}
+  .cv-card p{font-size:15.5px}
+  .cv-right{margin:8px;padding:14px}
+  .tiles{gap:10px}
+  .tile{padding:14px;gap:10px}
+  .tile .ic{width:36px;height:36px;font-size:10.5px;border-radius:10px}
+  .tile b{font-size:14px}
+  .tile span{font-size:12px}
+  .steps{gap:10px}
+  .step{padding:18px 16px 20px}
+  .step h3{font-size:16px;margin-top:14px}
+  .step p{font-size:13.5px}
+  .ideas{grid-template-columns:repeat(3,80%);margin:0 -18px;padding:0 18px 8px;gap:14px;scroll-padding-left:18px}
+  .connect{padding:100px 0 90px}
+  .form .in{flex-direction:column;border-radius:18px}
+  .form input{height:46px}
+  .channel{font-size:14px}
+  .ft{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="lg" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#7B3AF0"/><stop offset=".6" stop-color="#B12BD0"/><stop offset="1" stop-color="#E0189B"/>
+    </linearGradient>
+    <symbol id="mark" viewBox="0 0 108 48"><path fill="url(#lg)" d="M0 18h16l10 14-10 14H0l10-14zM24 18h16l10 14-10 14H24l10-14zM48 46h16l28-24 8 8 4-30-28 7 8 7z"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="chev" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M9 6l6 6-6 6"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="Outlier Capital home" data-a="nav"><svg><use href="#mark"/></svg><span>OUTLIER<br>CAPITAL</span></a>
+    <ul data-a="nav">
+      <li><a href="#about">About</a></li>
+      <li><a href="#coverage">Coverage</a></li>
+      <li><a href="#reports">Reports</a></li>
+      <li><a href="#research">Insights</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="btn" data-a="nav">Get market insights</a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false" id="menuBtn" data-a="nav"><span></span><span></span></button>
+  </div>
+  <div class="progress" id="progress"></div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="stars"></div>
+  <div class="hero-in" id="heroIn">
+    <span class="pill-tag" data-a="hero"><i></i>Financial market intelligence</span>
+    <h1><span class="ln"><span>Identifying <span class="g">outliers</span></span></span><span class="ln"><span>before the market reprices</span></span></h1>
+    <p data-a="hero">Investment research across equities, crypto, frontier tech and macro, built on precision in asymmetry.</p>
+    <div class="ctas" data-a="hero">
+      <a href="#research" class="btn btn-white slant magnetic">Explore our research</a>
+      <a href="#contact" class="link">Get market insights <svg><use href="#arrow"/></svg></a>
+    </div>
+    <div class="note" data-a="hero">Equities · Crypto · AI and quantum · Macro</div>
+  </div>
+  <div class="horizon" aria-hidden="true">
+    <div class="planet" id="planet"></div>
+    <div class="sun" id="sun"></div>
+    <div class="flare" id="flare1"></div>
+    <div class="flare h" id="flare2"></div>
+  </div>
+  <a href="#about" class="scroll-cue" aria-label="Scroll to content"><svg><use href="#chev" transform="rotate(90 12 12)"/></svg></a>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="sh" data-a="up"><h2>Who we are <svg><use href="#chev"/></svg></h2></div>
+    <p class="statement" id="statement">Outlier Capital is a market intelligence and investment research firm. We find the companies, assets and trends the market <em class="g">hasn't priced yet,</em> build the thesis, map the bull and bear case, and track every call to the outcome.</p>
+    <div class="sig" data-a="up"><svg><use href="#mark"/></svg><b>Precision in asymmetry.</b><span>The biggest opportunities sit at the edges.</span></div>
+  </div>
+</section>
+
+<!-- COVERAGE -->
+<section class="coverage" id="coverage">
+  <div class="wrap">
+    <div class="sh" data-a="up"><h2>What we cover <svg><use href="#chev"/></svg></h2><span class="sub">Five lenses, one question: where is the market wrong?</span></div>
+    <div class="tabbar" data-a="up"><div class="tabs" role="tablist" id="tabs"><span class="tab-ind" id="tabInd"><span class="tp"></span></span></div></div>
+    <div class="card cv-card" id="cvCard" data-a="up">
+      <span class="cv-bar" id="cvBar"></span>
+      <div class="cv-left"><span class="big" id="cvBig">01</span><div id="cvText"></div></div>
+      <div class="cv-right"><div class="tiles" id="cvTiles"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- REPORTS: built from reports.csv, or from the Google Sheet set in REPORTS_SHEET_URL. Full reports live on LinkedIn. -->
+<section class="reports" id="reports">
+  <div class="wrap">
+    <div class="rp-head" data-a="up">
+      <div>
+        <h2 class="head" style="font-size:clamp(28px,3vw,36px);letter-spacing:-.02em;display:inline-flex;align-items:center;gap:6px">Reports <svg style="width:26px;height:26px"><use href="#chev"/></svg></h2>
+        <p>Every report we publish, in brief. The full research, with the numbers behind each call, is on our LinkedIn.</p>
+      </div>
+      <a class="li-link" href="https://www.linkedin.com/company/outliercapital_/" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.4c0-1.3-.02-2.95-1.8-2.95-1.8 0-2.08 1.4-2.08 2.86V21H9z"/></svg></i>Follow on LinkedIn</a>
+    </div>
+    <div class="rp-ledger" id="rpLedger" data-a="up" aria-label="Track record"></div>
+    <div class="rp-filters" id="rpFilters" role="group" aria-label="Filter reports"></div>
+    <div id="rpFeatured"></div>
+    <div class="rp-bar"><h3 class="head">More reports<span id="rpCount"></span></h3>
+      <div class="rp-arrows"><button type="button" aria-label="Previous reports"><svg aria-hidden="true"><use href="#arrow"/></svg></button><button type="button" aria-label="Next reports"><svg aria-hidden="true"><use href="#arrow"/></svg></button></div>
+    </div>
+    <div class="rp-row" id="rpRow" aria-label="More reports"></div>
+    <p class="rp-note">Prices as reported by Outlier Capital on the dates shown. Research opinions only, not investment advice.</p>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="approach">
+  <div class="wrap">
+    <div class="sh" data-a="up"><h2>How we work <svg><use href="#chev"/></svg></h2><span class="sub">The process behind every idea we publish.</span></div>
+    <div class="steps" id="steps">
+      <div class="card step" data-a="step"><div class="n">1</div><h3>Spot the outlier</h3><p>Find the mispricing the crowd missed.</p></div>
+      <div class="card step" data-a="step"><div class="n">2</div><h3>Build the thesis</h3><p>Fundamentals, valuation, catalysts.</p></div>
+      <div class="card step" data-a="step"><div class="n">3</div><h3>Map the scenarios</h3><p>The bull case, the bear case, the risks.</p></div>
+      <div class="card step" data-a="step"><div class="n">4</div><h3>Track the outcome</h3><p>Every call, followed to the result.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section id="research" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sh" data-a="up"><h2>Market insights <svg><use href="#chev"/></svg></h2><a href="https://www.instagram.com/outlier_capital/" target="_blank" rel="noopener" class="link" style="color:var(--violet)">See all <svg><use href="#arrow"/></svg></a></div>
+    <div class="ideas">
+      <a class="idea" data-a="post" href="https://www.instagram.com/outlier_capital/" target="_blank" rel="noopener">
+        <div class="img"><img src="assets/post-chip-stocks.webp" alt="Market Explainer: Why chip stocks are slipping while the Dow climbs" loading="lazy"></div>
+        <h3>Why chip stocks are slipping while the Dow climbs</h3>
+        <p>Treasury yields back above 5% and a rotation out of crowded AI trades. Capital may be rotating, not exiting.</p>
+        <div class="by"><i></i>by Outlier Capital · Dec 2026<span class="t">Explainer</span></div>
+      </a>
+      <a class="idea" data-a="post" href="https://www.instagram.com/outlier_capital/" target="_blank" rel="noopener">
+        <div class="img"><img src="assets/post-bitcoin-below-50k.webp" alt="Market Update: Bitcoin falls below $50,000" loading="lazy"></div>
+        <h3>Bitcoin falls below $50,000</h3>
+        <p>ETF outflows, rising liquidations and quantum-security concerns. What's driving the sell-off.</p>
+        <div class="by"><i></i>by Outlier Capital · 04 Dec 2026<span class="t">Update</span></div>
+      </a>
+      <a class="idea" data-a="post" href="https://www.instagram.com/outlier_capital/" target="_blank" rel="noopener">
+        <div class="img"><img src="assets/post-ai-reality-check.webp" alt="Market Explainer: AI stocks are facing a reality check" loading="lazy"></div>
+        <h3>AI stocks are facing a reality check</h3>
+        <p>NVIDIA's delayed filing, OpenAI's revenue miss and the Fed. Why investors are questioning the AI trade.</p>
+        <div class="by"><i></i>by Outlier Capital · Dec 2026<span class="t">Explainer</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CONNECT -->
+<section class="connect" id="contact">
+  <div class="glowtop"></div>
+  <div class="wrap" id="insights">
+    <h2><span class="ln"><span>Get the edge,</span></span><span class="ln"><span class="g">every week.</span></span></h2>
+    <p class="sub" data-a="up">Our breakdown of the moves that matter across stocks, crypto, AI and macro. No spam.</p>
+    <!-- TODO: connect to a newsletter provider (e.g. Beehiiv, Substack, ConvertKit). -->
+    <form class="form" id="signup" novalidate data-a="up">
+      <div class="in">
+        <input id="email" type="email" placeholder="name@company.com" autocomplete="email" aria-label="Email address" required>
+        <button class="btn btn-grad" type="submit">Subscribe</button>
+      </div>
+      <div class="msg" id="msg" role="status"></div>
+    </form>
+    <div class="channels" data-a="up">
+      <!-- TODO: replace with the real contact email -->
+      <a class="channel mail" href="mailto:contact@outliercapital.com"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>Email our team</a>
+      <a class="channel" href="https://www.linkedin.com/company/outliercapital_/" target="_blank" rel="noopener"><span class="ic" style="background:#0A66C2"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.4c0-1.3-.02-2.95-1.8-2.95-1.8 0-2.08 1.4-2.08 2.86V21H9z"/></svg></span>LinkedIn</a>
+      <a class="channel" href="https://x.com/_outliercapital" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.77zm-1.08 16.18h1.7L7.4 4.73H5.58z"/></svg></span>@_outliercapital</a>
+      <a class="channel" href="https://www.instagram.com/outlier_capital/" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span>@outlier_capital</a>
+    </div>
+    <p class="enq" data-a="up">Institutional, corporate and partnership enquiries welcome.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <a href="#top" class="logo"><svg><use href="#mark"/></svg><span>OUTLIER<br>CAPITAL</span></a>
+      <ul><li><a href="#about">About</a></li><li><a href="#coverage">Coverage</a></li><li><a href="#reports">Reports</a></li><li><a href="#research">Insights</a></li><li><a href="#contact">Contact</a></li><li><a href="https://www.linkedin.com/company/outliercapital_/" target="_blank" rel="noopener">LinkedIn</a></li></ul>
+    </div>
+    <p class="disclaimer">All content published by Outlier Capital is for informational and educational purposes only and does not constitute investment, financial, legal or tax advice, or a recommendation to buy or sell any security or digital asset. Investing involves risk, including possible loss of principal. Past performance is not indicative of future results.</p>
+    <div class="fb"><span>© <span id="yr">2026</span> Outlier Capital. All rights reserved.</span><span>Precision in asymmetry.</span></div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const hasGsap = !!(window.gsap && window.ScrollTrigger) && !reduce;
+  $('#yr').textContent = new Date().getFullYear();
+
+  /* nav */
+  const nav = $('#nav'), menuBtn = $('#menuBtn'), hero = $('#hero');
+  menuBtn.addEventListener('click', () => { const o = nav.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', o); });
+  const setLight = () => { const l = scrollY > hero.offsetHeight - 70; nav.classList.toggle('light', l); nav.classList.toggle('dim', !l && scrollY > 10); };
+
+  /* statement words */
+  const splitWords = node => [...node.childNodes].forEach(n => {
+    if (n.nodeType === 3) {
+      const frag = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach(t => {
+        if (!t) return;
+        if (/^\s+$/.test(t)) frag.append(t);
+        else { const s = document.createElement('span'); s.className = 'w'; s.textContent = t; frag.append(s); }
+      });
+      n.replaceWith(frag);
+    } else if (n.nodeType === 1 && !n.classList.contains('g')) splitWords(n);
+    else if (n.nodeType === 1) n.classList.add('w');
+  });
+  splitWords($('#statement'));
+
+  /* coverage tabs */
+  const areas = [
+    { tab: 'Equities', title: 'Equity research and stock analysis', text: 'Investment theses on public companies: valuation, catalysts and price action.',
+      tiles: [['ASTS', 'AST SpaceMobile', 'Space and telecom'], ['RGTI', 'Rigetti Computing', 'Quantum'], ['QBTS', 'D-Wave Quantum', 'Quantum'], ['IONQ', 'IonQ', 'Quantum']] },
+    { tab: 'Crypto', title: 'Cryptocurrency and digital assets', text: 'Market structure, liquidity and the flows moving digital assets.',
+      tiles: [['BTC', 'Bitcoin', 'Price and structure'], ['LIQ', 'Liquidity', 'Leverage and liquidations'], ['ETF', 'ETF flows', 'Institutional demand'], ['NEW', 'Emerging trends', 'What comes next']] },
+    { tab: 'Technology', title: 'Technology and innovation', text: 'The frontier technologies reshaping markets, before they become consensus.',
+      tiles: [['AI', 'Artificial intelligence', 'Models and infrastructure'], ['QC', 'Quantum computing', 'Hardware and software'], ['SEMI', 'Semiconductors', 'Chips and supply chain'], ['BOT', 'Robotics', 'Automation']] },
+    { tab: 'Macro', title: 'Macroeconomic and institutional', text: 'Monetary policy, yields, capital flows and the institutions that move them.',
+      tiles: [['FED', 'Federal Reserve', 'Rate decisions'], ['10Y', 'Treasury yields', 'The cost of capital'], ['ROT', 'Sector rotation', 'Where money moves'], ['ECO', 'Economic data', 'Indicators that matter']] },
+    { tab: 'Strategy', title: 'Investment strategy and intelligence', text: 'Catalysts, risk and scenarios, with every call tracked to the outcome.',
+      tiles: [['CAT', 'Catalysts', 'What moves the price'], ['BULL', 'Bull case', 'What has to go right'], ['BEAR', 'Bear case', 'What could go wrong'], ['OUT', 'Outcome tracking', 'Every call, followed']] }
+  ];
+  const tabsEl = $('#tabs'), cvText = $('#cvText'), cvTiles = $('#cvTiles');
+  areas.forEach((a, i) => {
+    const b = document.createElement('button');
+    b.className = 'tab'; b.setAttribute('role', 'tab'); b.innerHTML = `<i>0${i + 1}</i>${a.tab}`;
+    b.addEventListener('click', () => { stopAuto(); show(i); });
+    tabsEl.append(b);
+  });
+  const tabs = $$('.tab', tabsEl);
+  let cur = -1, auto = true;
+  const render = i => {
+    const a = areas[i];
+    cvText.innerHTML = `<div class="n">Coverage 0${i + 1} / 05</div><h3>${a.title}</h3><p>${a.text}</p><a href="#research" class="link go">See related research <svg><use href="#arrow"/></svg></a>`;
+    $('#cvBig').textContent = `0${i + 1}`;
+    cvTiles.innerHTML = a.tiles.map(t => `<div class="tile"><span class="ic">${t[0]}</span><div><b>${t[1]}</b><span>${t[2]}</span></div><svg class="ar"><use href="#arrow" transform="rotate(-45 12 12)"/></svg></div>`).join('');
+  };
+  const runTab = () => {
+    if (!hasGsap || !auto || cur < 0) return;
+    const tp = $('#cvBar');
+    gsap.fromTo([tp, $('.tp', $('#tabInd'))], { scaleX: 0 }, { scaleX: 1, duration: 5, ease: 'none', onComplete: () => auto && show((cur + 1) % areas.length) });
+  };
+  const bars = () => [$('#cvBar'), $('.tp', $('#tabInd'))];
+  const stopAuto = () => { auto = false; if (hasGsap) bars().forEach(t => { gsap.killTweensOf(t); gsap.to(t, { scaleX: 0, duration: .3 }); }); };
+  const moveInd = i => { const t = tabs[i], ind = $('#tabInd'); ind.style.width = t.offsetWidth + 'px'; ind.style.transform = `translateX(${t.offsetLeft}px)`; };
+  addEventListener('resize', () => cur >= 0 && moveInd(cur));
+  if (document.fonts) document.fonts.ready.then(() => cur >= 0 && moveInd(cur));
+  const show = i => {
+    if (i === cur) return;
+    if (hasGsap) bars().forEach(t => { gsap.killTweensOf(t); gsap.set(t, { scaleX: 0 }); });
+    moveInd(i);
+    tabs.forEach((t, j) => { t.classList.toggle('on', j === i); t.setAttribute('aria-selected', j === i); });
+    if (tabsEl.scrollWidth > tabsEl.clientWidth) tabsEl.scrollTo({ left: tabs[i].offsetLeft - 18, behavior: 'smooth' });
+    const first = cur < 0; cur = i;
+    if (hasGsap && !first) {
+      gsap.timeline()
+        .to([cvText, cvTiles, '#cvBig'], { autoAlpha: 0, y: -10, duration: .2, ease: 'power2.in' })
+        .add(() => render(i))
+        .fromTo(cvText, { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: .55, ease: 'power3.out' })
+        .fromTo('#cvBig', { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: .9, ease: 'expo.out' }, '<')
+        .set(cvTiles, { autoAlpha: 1, y: 0 }, '<')
+        .fromTo(() => $$('.tile', cvTiles), { autoAlpha: 0, y: 16, scale: .97 }, { autoAlpha: 1, y: 0, scale: 1, stagger: .06, duration: .5, ease: 'power3.out' }, '<.05');
+    } else render(i);
+    runTab();
+  };
+  show(0);
+
+  /* reports: loaded from a Google Sheet (published as CSV) or the local reports.csv.
+     Each report is a summary on the site; the full PDF lives on LinkedIn (link column). */
+  const REPORTS_SHEET_URL = ''; // paste the Google Sheet "Publish to web → CSV" link here
+  const parseCSV = txt => {
+    const rows = []; let row = [], cell = '', q = false;
+    for (let i = 0; i < txt.length; i++) {
+      const c = txt[i];
+      if (q) { if (c === '"' && txt[i + 1] === '"') { cell += '"'; i++; } else if (c === '"') q = false; else cell += c; }
+      else if (c === '"') q = true;
+      else if (c === ',') { row.push(cell); cell = ''; }
+      else if (c === '\n' || c === '\r') { if (c === '\r' && txt[i + 1] === '\n') i++; row.push(cell); rows.push(row); row = []; cell = ''; }
+      else cell += c;
+    }
+    if (cell || row.length) { row.push(cell); rows.push(row); }
+    const head = rows.shift().map(h => h.trim().toLowerCase());
+    return rows.filter(r => r.some(v => v.trim())).map(r => Object.fromEntries(head.map((h, i) => [h, (r[i] || '').trim()])));
+  };
+  const esc = v => String(v == null ? '' : v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const num = v => { const n = parseFloat(String(v).replace(/[^0-9.\-]/g, '')); return isFinite(n) ? n : null; };
+  const money = (v, cur) => (cur || '$') + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const signed = p => (p > 0 ? '+' : p < 0 ? '−' : '') + Math.abs(p).toFixed(1) + '%';
+  const when = s => { const d = Date.parse('1 ' + s); return isFinite(d) ? d : 0; };
+  const safe = u => /^https:\/\/(www\.)?linkedin\.com\//.test(u || '') ? u : '';
+  const tri = bear => `<svg viewBox="0 0 10 10" aria-hidden="true"><path fill="currentColor" d="${bear ? 'M0 2h10L5 9z' : 'M0 8h10L5 1z'}"/></svg>`;
+  const stancePill = bear => `<span class="stance ${bear ? 'bear' : 'bull'}">${tri(bear)}${bear ? 'Bearish' : 'Bullish'}</span>`;
+  const icoCheck = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="var(--up)"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const icoLi = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.4c0-1.3-.02-2.95-1.8-2.95-1.8 0-2.08 1.4-2.08 2.86V21H9z"/></svg>';
+  const icoOut = '<svg aria-hidden="true"><use href="#arrow" transform="rotate(-45 12 12)"/></svg>';
+
+  // derive the numbers each card needs once, so cards and the ledger agree
+  const enrich = r => {
+    const bear = /bear/i.test(r.stance), ref = num(r.price_at_report), last = num(r.latest_price);
+    const t = (r.target.match(/\d+(?:\.\d+)?/g) || []).map(Number);
+    const o = { ...r, bear, ref, last, cur: r.currency || '$', link: safe(r.link), update: safe(r.update_link), tLo: t.length ? Math.min(...t) : null, tHi: t.length ? Math.max(...t) : null };
+    o.tracked = !!(ref && last);
+    if (o.tracked) {
+      o.pct = (last - ref) / ref * 100;
+      o.favour = bear ? -o.pct : o.pct;          // move in the direction of the call
+      o.working = o.favour > 0;
+      if (o.tLo != null) o.hit = bear ? last <= o.tHi : last >= o.tLo;
+    }
+    o.where = r.ticker === 'Private' ? `Private · ${r.market}` : `${r.market}: ${r.ticker}`;
+    return o;
+  };
+
+  // the document itself: the real cover if one is supplied, otherwise a designed cover page
+  const paper = r => /^assets\//.test(r.cover) ? `<img class="pp-img" src="${esc(r.cover)}" alt="" loading="lazy">` :
+    `<div class="pp ${r.bear ? 'bear' : 'bull'}" aria-hidden="true">
+      <div class="pp-top"><b><svg><use href="#mark"/></svg>Outlier Capital</b><span>Research</span></div>
+      <div class="pp-kind">${r.bear ? 'Bear case' : 'Bull case'}</div>
+      <div class="pp-co">${esc(r.company)}</div><div class="pp-tk">${esc(r.where)}</div>
+      <div class="pp-lines"><i></i><i></i><i></i><i></i></div>
+      <div class="pp-lines"><i></i><i></i><i></i></div>
+      <div class="pp-chart">${(r.bear ? [9,8,8,6,5,4,3] : [3,4,4,5,6,8,9]).map(h => `<i style="height:${h * 11}%"></i>`).join('')}</div>
+      <div class="pp-foot"><span>${esc(r.published)}</span><span>${r.pages ? esc(r.pages) + ' pages' : ''}</span></div>
+    </div>`;
+
+  const track = r => {
+    const vals = [r.ref, r.last, r.tLo, r.tHi].filter(v => v != null);
+    const lo = Math.min(...vals), hi = Math.max(...vals), span = hi - lo || 1;
+    const x = v => (6 + (r.bear ? hi - v : v - lo) / span * 88).toFixed(2); // bear calls read high → low, so the move always runs left to right
+    const a = +x(r.ref), b = +x(r.last), cls = r.working ? 'ok' : 'no';
+    const tgt = r.tLo != null ? `<i class="trk-tgt" style="left:${Math.min(+x(r.tLo), +x(r.tHi))}%;width:${Math.max(Math.abs(+x(r.tHi) - +x(r.tLo)), 1.5)}%"></i>` : '';
+    return `<div class="trk ${cls}" role="img" aria-label="Price moved from ${money(r.ref, r.cur)} at report to ${money(r.last, r.cur)}${r.target ? ', target ' + esc(r.target) : ''}">
+      ${tgt}<i class="trk-mv" style="left:${Math.min(a, b)}%;width:${Math.abs(b - a)}%;--o:${a < b ? 'left' : 'right'}"></i><i class="trk-ref" style="left:${a}%"></i><i class="trk-last" style="left:${b}%"></i></div>`;
+  };
+  const verdict = r => r.hit ? `<span class="verdict ok">${icoCheck}Target reached</span>`
+    : `<span class="verdict ${r.working ? 'ok' : 'no'}"><i></i>${r.working ? 'Moving with the call' : 'Against the call'}</span>`;
+
+  const featured = (r, label) => `<article class="card rf">
+      <a class="rf-cover" href="${esc(r.link)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">${paper(r)}</a>
+      <div class="rf-head">
+        <div class="rf-eyebrow"><b>${label}</b><span>${esc(r.published)}</span></div>
+        <div class="rc-top"><span class="tk">${esc(r.ticker)}</span><span class="mk">${esc(r.market)}</span>${stancePill(r.bear)}</div>
+        <h3>${esc(r.company)}</h3><p class="rf-t">${esc(r.title)}</p>
+      </div>
+      <div class="rf-main">
+        <p class="rf-x">${esc(r.summary)}</p>
+        ${r.tracked ? `<div class="rf-perf">
+          <div class="rc-res"><b class="${r.working ? 'ok' : 'no'}">${signed(r.pct)}</b><span>since report</span>${verdict(r)}</div>
+          ${track(r)}
+          <dl class="rc-m"><div><dt>At report</dt><dd>${money(r.ref, r.cur)}</dd></div><div><dt>Target</dt><dd>${r.target ? esc(r.target) : '—'}</dd></div><div><dt>Latest · ${esc(r.latest_date)}</dt><dd class="${r.working ? 'ok' : 'no'}">${money(r.last, r.cur)}</dd></div></dl>
+        </div>` : ''}
+        <div class="rf-cta">
+          <a class="btn btn-black rf-go" href="${esc(r.link)}" target="_blank" rel="noopener">${icoLi}Read the full report on LinkedIn</a>
+          ${r.update ? `<a class="rf-up" href="${esc(r.update)}" target="_blank" rel="noopener">Read the ${esc(r.latest_date)} update ${icoOut}</a>` : `<span class="rf-meta">${r.pages ? esc(r.pages) + '-page research report' : 'Full research report'}</span>`}
+        </div>
+      </div>
+    </article>`;
+
+  const shelfCard = r => `<article class="card rk">
+      <div class="rk-cover">${paper(r)}</div>
+      <div class="rk-body">
+        <div class="rc-top"><span class="tk">${esc(r.ticker)}</span>${stancePill(r.bear)}</div>
+        <h3><a class="rk-go" href="${esc(r.link)}" target="_blank" rel="noopener">${esc(r.company)}</a></h3>
+        <p class="rk-t">${esc(r.title)}</p>
+        <p class="rk-x">${esc(r.summary)}</p>
+        ${r.tracked ? `<div class="rk-perf"><b class="${r.working ? 'ok' : 'no'}">${signed(r.pct)}</b><span>since report</span>${r.hit ? `<span class="verdict ok">${icoCheck}Target hit</span>` : ''}</div>` : ''}
+        ${r.update ? `<a class="rk-up" href="${esc(r.update)}" target="_blank" rel="noopener">${esc(r.latest_date)} update ${icoOut}</a>` : ''}
+        <div class="rk-f"><span>${esc(r.published)}${r.pages ? ' · ' + esc(r.pages) + ' pp' : ''}</span><span class="rk-read">Read ${icoOut}</span></div>
+      </div>
+    </article>`;
+  const shelfEnd = n => `<a class="rk-end" href="https://www.linkedin.com/company/outliercapital_/posts/?feedView=documents" target="_blank" rel="noopener">
+      <i>${icoLi}</i><div><b>Every report, in full</b><span>All ${n} research reports, with new ones published there first.</span><em>Open on LinkedIn ${icoOut}</em></div></a>`;
+
+  const rpFeatured = $('#rpFeatured'), rpRow = $('#rpRow'), rpFilters = $('#rpFilters'), rpLedger = $('#rpLedger'), rpCount = $('#rpCount');
+  const [rpPrev, rpNext] = $$('.rp-arrows button');
+  let reports = [], rpFilter = 'all';
+  const inView = r => rpFilter === 'all' || (rpFilter === 'bear') === r.bear;
+  const arrows = () => {
+    const max = rpRow.scrollWidth - rpRow.clientWidth - 2;
+    rpPrev.disabled = rpRow.scrollLeft <= 2; rpNext.disabled = rpRow.scrollLeft >= max;
+  };
+  const step = dir => { const card = $('.rk, .rk-end', rpRow); const w = card ? card.offsetWidth + 16 : 300; rpRow.scrollBy({ left: dir * w * Math.max(1, Math.floor(rpRow.clientWidth / w)), behavior: 'smooth' }); };
+  rpPrev.addEventListener('click', () => step(-1)); rpNext.addEventListener('click', () => step(1));
+  rpRow.addEventListener('scroll', arrows, { passive: true }); addEventListener('resize', arrows);
+  // sideways trackpad swipes scroll the shelf natively instead of being taken by the page's smooth scroll
+  rpRow.addEventListener('wheel', e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) e.stopPropagation(); }, { passive: true });
+  const reveal = () => {
+    const show = el => { el.classList.add('in'); if (el === rpRow) $$('.rk', rpRow).forEach((c, i) => { c.style.transitionDelay = Math.min(i, 4) * 80 + 'ms'; c.classList.add('in'); }); };
+    const targets = [$('.rf', rpFeatured), rpRow].filter(Boolean);
+    if (!('IntersectionObserver' in window)) return targets.forEach(show);
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } }), { rootMargin: '0px 0px -40px 0px' });
+    targets.forEach(t => io.observe(t));
+  };
+  const renderLedger = () => {
+    const t = reports.filter(r => r.tracked), w = t.filter(r => r.working).length;
+    const avg = t.length ? t.reduce((s, r) => s + r.favour, 0) / t.length : 0;
+    const hits = t.filter(r => r.hit).length, withT = t.filter(r => r.tLo != null).length;
+    rpLedger.innerHTML = `<div><b>${reports.length}</b><span>Research reports published</span></div>
+      <div><b class="${w === t.length && t.length ? 'ok' : ''}">${w}<small> / ${t.length}</small></b><span>Priced calls moving our way</span></div>
+      <div><b>${signed(avg)}</b><span>Average move in favour of the call</span></div>
+      <div><b>${hits}<small> / ${withT}</small></b><span>Price targets already reached</span></div>`;
+  };
+  const renderReports = () => {
+    const list = reports.filter(inView);
+    if (!list.length) { rpFeatured.innerHTML = '<p class="rp-empty">No reports in this view yet.</p>'; rpRow.innerHTML = ''; return; }
+    const label = rpFilter === 'all' ? 'Latest report' : `Latest ${rpFilter === 'bear' ? 'bearish' : 'bullish'} report`;
+    const [top, ...rest] = list;
+    rpFeatured.innerHTML = featured(top, label);
+    rpCount.textContent = rest.length ? `${rest.length} more` : '';
+    rpRow.innerHTML = rest.map(shelfCard).join('') + shelfEnd(reports.length);
+    rpRow.scrollLeft = 0; arrows();
+    reveal();
+    if (window.ScrollTrigger) ScrollTrigger.refresh();
+  };
+  const renderFilters = () => {
+    const n = k => reports.filter(r => k === 'all' || (k === 'bear') === r.bear).length;
+    rpFilters.innerHTML = [['all', 'All reports'], ['bear', 'Bearish'], ['bull', 'Bullish']].map(([k, l]) => `<button type="button" class="rp-f${k === rpFilter ? ' on' : ''}" data-k="${k}" aria-pressed="${k === rpFilter}">${l}<span>${n(k)}</span></button>`).join('');
+    $$('.rp-f', rpFilters).forEach(b => b.addEventListener('click', () => { rpFilter = b.dataset.k; rpAll = false; renderFilters(); renderReports(); }));
+  };
+  // newest first; reports from the same month keep the sheet's order
+  fetch(REPORTS_SHEET_URL || 'reports.csv', { cache: 'no-store' })
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then(t => { reports = parseCSV(t).map(enrich).filter(r => r.link).sort((a, b) => when(b.published) - when(a.published)); renderLedger(); renderFilters(); renderReports(); })
+    .catch(() => { rpLedger.style.display = 'none'; rpFeatured.innerHTML = `<p class="rp-empty">Our reports are on <a href="https://www.linkedin.com/company/outliercapital_/posts/" target="_blank" rel="noopener" style="color:var(--violet)">LinkedIn</a>.</p>`; });
+
+  /* form */
+  const f = $('#signup'), em = $('#email'), msg = $('#msg');
+  em.addEventListener('input', () => { msg.textContent = ''; msg.className = 'msg'; });
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())) { msg.textContent = 'Enter a valid email address.'; msg.className = 'msg err'; return; }
+    msg.textContent = "You're on the list. Watch your inbox."; msg.className = 'msg'; f.reset();
+  });
+
+  /* fallback */
+  if (!hasGsap) {
+    document.documentElement.classList.remove('js');
+    $$('.step').forEach(s => s.classList.add('lit'));
+    addEventListener('scroll', setLight, { passive: true }); setLight();
+    return;
+  }
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* smooth scroll */
+  let lenis = null;
+  if (window.Lenis) {
+    lenis = new Lenis({ duration: 1.15, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+  }
+  $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    const t = a.getAttribute('href'); const el = t === '#top' ? 0 : $(t);
+    if (el === null) return; e.preventDefault();
+    nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', false);
+    if (lenis) lenis.scrollTo(el, { offset: el === 0 ? 0 : -30, duration: 1.4 });
+    else (el === 0 ? scrollTo({ top: 0, behavior: 'smooth' }) : el.scrollIntoView({ behavior: 'smooth' }));
+  }));
+
+  /* nav colour, hide on scroll down, progress */
+  const prog = gsap.quickSetter('#progress', 'scaleX');
+  ScrollTrigger.create({
+    start: 0, end: 'max',
+    onUpdate: s => {
+      setLight();
+      nav.classList.toggle('hide', s.scroll() > 700 && s.direction === 1 && !nav.classList.contains('open'));
+      prog(s.progress);
+    }
+  });
+  setLight();
+
+  /* intro: sunrise */
+  gsap.set('[data-a], .ln > span', { visibility: 'visible' });
+  gsap.timeline({ defaults: { ease: 'expo.out' } })
+    .from('#planet', { y: 260, duration: 2.4, ease: 'power3.out' }, 0)
+    .from('#sun', { y: 200, scale: .4, autoAlpha: 0, duration: 2.4, ease: 'power3.out' }, .1)
+    .from('#flare1, #flare2', { scale: 0, autoAlpha: 0, duration: 1.6, ease: 'power2.out' }, 1.1)
+    .from('[data-a="nav"]', { y: -20, autoAlpha: 0, duration: 1, stagger: .06 }, .3)
+    .from('.pill-tag', { y: 16, autoAlpha: 0, duration: 1 }, .4)
+    .from('.hero .ln > span', { yPercent: 110, duration: 1.4, stagger: .12 }, .5)
+    .from('.hero p, .hero .ctas, .hero .note', { y: 22, autoAlpha: 0, duration: 1.2, stagger: .1 }, 1)
+    .from('.scroll-cue', { autoAlpha: 0, duration: 1 }, 1.6);
+
+  /* hero: scroll away cinematically */
+  const hs = { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true };
+  gsap.to('#heroIn', { yPercent: -20, autoAlpha: 0, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: '45% top', scrub: true } });
+  gsap.to('#planet', { y: -120, ease: 'none', scrollTrigger: { ...hs } });
+  gsap.to('#sun', { scale: 1.6, ease: 'none', scrollTrigger: { ...hs } });
+
+  /* hero: pointer parallax + magnetic */
+  if (fine) {
+    const sx = gsap.quickTo('#sun', 'x', { duration: 1.2, ease: 'power3' });
+    const hx = gsap.quickTo('#heroIn', 'x', { duration: 1.2, ease: 'power3' });
+    hero.addEventListener('pointermove', e => { const p = e.clientX / innerWidth - .5; sx(p * 60); hx(p * -12); });
+    $$('.magnetic').forEach(b => {
+      const mx = gsap.quickTo(b, 'x', { duration: .8, ease: 'elastic.out(1,.4)' });
+      const my = gsap.quickTo(b, 'y', { duration: .8, ease: 'elastic.out(1,.4)' });
+      b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); mx((e.clientX - r.left - r.width / 2) * .25); my((e.clientY - r.top - r.height / 2) * .35); });
+      b.addEventListener('pointerleave', () => { mx(0); my(0); });
+    });
+  }
+
+  /* generic reveals */
+  $$('section:not(.hero) .ln').forEach(l => gsap.from($('span', l), { yPercent: 110, duration: 1.3, ease: 'expo.out', scrollTrigger: { trigger: l, start: 'top 90%' } }));
+  $$('[data-a="up"]').forEach(el => gsap.from(el, { y: 34, autoAlpha: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 92%' } }));
+  gsap.set('[data-a="row"]', { autoAlpha: 0, x: 16 });
+  ScrollTrigger.batch('[data-a="row"]', { start: 'top 95%', once: true, onEnter: b => gsap.to(b, { autoAlpha: 1, x: 0, duration: .9, stagger: .07, ease: 'expo.out' }) });
+
+  /* statement fill */
+  gsap.to('#statement .w', { opacity: 1, stagger: .05, ease: 'none', scrollTrigger: { trigger: '#statement', start: 'top 82%', end: 'bottom 55%', scrub: .6 } });
+
+  /* coverage auto-cycle once in view */
+  ScrollTrigger.create({ trigger: '#cvCard', start: 'top 80%', once: true, onEnter: runTab });
+  gsap.from('#cvTiles', { y: 30, autoAlpha: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: '#cvCard', start: 'top 85%' } });
+
+  /* process: cards rise, light up in sequence */
+  const steps = $$('.step');
+  gsap.from(steps, { y: 40, autoAlpha: 0, duration: 1.1, stagger: .1, ease: 'expo.out', scrollTrigger: { trigger: '#steps', start: 'top 88%' } });
+  ScrollTrigger.create({ trigger: '#steps', start: 'top 70%', once: true, onEnter: () => steps.forEach((s, i) => setTimeout(() => s.classList.add('lit'), 300 + i * 260)) });
+
+  /* research: cards rise, images unmask */
+  $$('[data-a="post"]').forEach((p, i) => {
+    gsap.timeline({ scrollTrigger: { trigger: '.ideas', start: 'top 88%' }, delay: i * .12 })
+      .from(p, { y: 60, autoAlpha: 0, duration: 1.2, ease: 'expo.out' })
+      .fromTo($('.img', p), { clipPath: 'inset(100% 0 0 0 round 12px)' }, { clipPath: 'inset(0% 0 0 0 round 12px)', duration: 1.2, ease: 'power4.inOut' }, '<.1')
+      .from($('img', p), { scale: 1.3, duration: 1.6, ease: 'expo.out', clearProps: 'transform' }, '<.25');
+  });
+
+  /* connect: glow breathes in */
+  gsap.from('.connect .glowtop', { autoAlpha: 0, scale: .6, ease: 'none', scrollTrigger: { trigger: '.connect', start: 'top bottom', end: 'top 30%', scrub: true } });
+
+  addEventListener('load', () => ScrollTrigger.refresh());
+  if (document.fonts) document.fonts.ready.then(() => ScrollTrigger.refresh());
+})();
+</script>
+</body>
+</html>

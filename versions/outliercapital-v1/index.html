@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outlier Capital · Financial Market Intelligence and Investment Research</title>
+<meta name="description" content="Outlier Capital is a financial market intelligence and investment research firm identifying asymmetric opportunities across equities, digital assets and emerging technology before the market reprices them.">
+<meta property="og:title" content="Outlier Capital · Precision in Asymmetry">
+<meta property="og:description" content="Identifying outliers before the market reprices.">
+<meta property="og:image" content="assets/logo-original.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%236A2BD9'/%3E%3Cstop offset='1' stop-color='%23E0189B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M0 18h16l10 14-10 14H0l10-14zM24 18h16l10 14-10 14H24l10-14zM48 46h16l28-24 8 8 4-30-28 7 8 7z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&family=Barlow+Condensed:wght@700;800&family=Michroma&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1F0A3D; --ink-2:#4A3A66; --ink-3:#7A6D92;
+  --violet:#6A2BD9; --plum:#3E1275; --magenta:#E0189B; --cyan:#22C7E0;
+  --lav:#F6F1FD; --lav-2:#EFE6FC; --pill:#E4D5FA; --line:#E2D6F5;
+  --up:#16A34A; --down:#E11D48;
+  --grad:linear-gradient(100deg,#6A2BD9 0%,#9B2BD0 55%,#E0189B 100%);
+  --radius:18px;
+  --sans:"Plus Jakarta Sans",system-ui,sans-serif;
+  --display:"Barlow Condensed","Plus Jakarta Sans",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+
+/* logo */
+.logo{display:flex;align-items:center;gap:12px}
+.logo svg{width:66px;height:30px;flex:none}
+.logo span{font-family:"Michroma",var(--sans);font-size:13.5px;line-height:1.15;letter-spacing:.5px;color:var(--ink)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:15px;padding:15px 24px;border-radius:12px;transition:transform .2s,box-shadow .2s,background .2s;cursor:pointer;border:0;font-family:inherit}
+.btn svg{width:18px;height:18px;transition:transform .2s}
+.btn:hover svg{transform:translateX(3px)}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 10px 30px -10px rgba(106,43,217,.6)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 36px -12px rgba(224,24,155,.55)}
+.btn-ghost{background:#fff;color:var(--ink);border:1.5px solid var(--pill)}
+.btn-ghost:hover{border-color:var(--violet)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:var(--plum)}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+.nav.scrolled{border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+.nav ul{display:flex;gap:34px;list-style:none;font-weight:600;font-size:14.5px;color:var(--ink-2)}
+.nav ul a:hover{color:var(--magenta)}
+.nav .btn{padding:11px 18px;font-size:14px;border-radius:999px}
+.menu-btn{display:none;background:none;border:0;width:40px;height:40px;cursor:pointer}
+.menu-btn span{display:block;height:2px;width:22px;background:var(--ink);margin:5px auto;border-radius:2px}
+
+/* hero */
+.hero{position:relative;background:var(--lav);overflow:hidden;padding:80px 0 110px}
+.hero::after{content:"";position:absolute;right:0;top:0;bottom:0;width:10px;background:linear-gradient(var(--violet),var(--plum))}
+.hero-dots{position:absolute;inset:auto -10% -30% 30%;height:520px;background-image:radial-gradient(rgba(155,43,208,.22) 1.4px,transparent 1.6px);background-size:16px 16px;transform:rotate(-12deg);mask-image:radial-gradient(ellipse at 60% 40%,#000 20%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 60% 40%,#000 20%,transparent 70%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.tag{display:inline-block;background:var(--pill);color:var(--ink);font-weight:800;font-size:12.5px;letter-spacing:1.2px;padding:8px 14px;border-radius:9px;text-transform:uppercase}
+.hero h1{font-weight:800;font-size:clamp(44px,6.4vw,84px);line-height:.98;letter-spacing:-2.5px;margin-top:26px;text-transform:uppercase}
+.hl{display:inline-block;background:var(--magenta);color:#fff;font-style:italic;transform:skewX(-9deg);padding:4px 22px 8px;margin:10px 0 0 -6px;line-height:1;font-size:.78em;letter-spacing:-1.5px}
+.hl > span{display:inline-block;transform:skewX(9deg)}
+.cyan-bar{width:110px;height:6px;background:var(--cyan);border-radius:3px;margin:32px 0 26px}
+.hero p.lead{font-size:19px;color:var(--ink-2);max-width:540px}
+.hero p.lead em{font-style:italic;font-weight:600;color:var(--ink)}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+
+.stack{position:relative;height:540px}
+.stack .card{position:absolute;width:300px;border-radius:16px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(62,18,117,.45);background:#fff;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.stack .card img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top}
+.stack .c1{left:4%;top:60px;transform:rotate(-9deg)}
+.stack .c2{right:0;top:40px;transform:rotate(8deg)}
+.stack .c3{left:50%;top:0;transform:translateX(-50%);z-index:2;width:320px}
+.stack:hover .c1{transform:rotate(-13deg) translateX(-18px)}
+.stack:hover .c2{transform:rotate(12deg) translateX(18px)}
+.float{position:absolute;z-index:3;background:#fff;border-radius:14px;padding:12px 16px;box-shadow:0 18px 40px -14px rgba(62,18,117,.35);font-size:13px;font-weight:600;color:var(--ink-2)}
+.float b{display:block;font-size:22px;font-weight:800;color:var(--ink);letter-spacing:-.5px}
+.float .chg{display:inline-block;margin-top:4px;color:#fff;background:var(--magenta);font-weight:800;font-size:12px;padding:3px 9px;border-radius:999px}
+.f1{left:-6px;bottom:60px}
+.f2{right:-6px;bottom:120px}
+.f2 b{color:var(--violet)}
+
+/* ticker */
+.ticker{background:var(--ink);color:#fff;overflow:hidden;border-top:4px solid var(--magenta)}
+.ticker-inner{display:flex;align-items:center}
+.ticker-label{flex:none;background:var(--magenta);font-weight:800;font-size:12px;letter-spacing:1.3px;text-transform:uppercase;padding:18px 22px;position:relative;z-index:2}
+.ticker-track{display:flex;gap:48px;white-space:nowrap;animation:scroll 40s linear infinite;padding-left:48px}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.tick{display:flex;align-items:center;gap:10px;font-size:14.5px;font-weight:600}
+.tick .s{color:#B9A7DD;font-weight:700;letter-spacing:.5px}
+.tick .up{color:#4ADE80}.tick .dn{color:#FB7185}
+.tick .d{color:#7E6FA0;font-size:12.5px;font-weight:500}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding:120px 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;margin-bottom:56px}
+.num{font-family:var(--display);color:var(--cyan);font-size:40px;font-weight:800;line-height:1}
+.sec-head h2,.h2{font-family:var(--display);font-weight:800;font-size:clamp(44px,5.6vw,72px);line-height:.95;text-transform:uppercase;letter-spacing:-.5px;margin-top:12px}
+.h2 .v,.sec-head h2 .v{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sec-head p{max-width:440px;color:var(--ink-2);font-size:17px}
+
+/* about */
+.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.about .body p{font-size:18px;color:var(--ink-2);margin-bottom:20px}
+.about .body p:first-child{font-size:22px;color:var(--ink);font-weight:600;line-height:1.5}
+.quote{margin-top:44px;background:var(--grad);border-radius:var(--radius);padding:36px 36px 34px;color:#fff;position:relative;overflow:hidden}
+.quote::before{content:"";position:absolute;right:-40px;bottom:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.08)}
+.quote .k{font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;opacity:.8}
+.quote blockquote{font-family:var(--display);font-weight:800;font-size:44px;line-height:1;text-transform:uppercase;margin-top:12px}
+.quote cite{display:block;font-style:normal;font-size:14px;opacity:.85;margin-top:14px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:36px}
+.fact{background:var(--lav);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.fact b{display:block;font-family:var(--display);font-size:34px;line-height:1;font-weight:800;color:var(--violet)}
+.fact span{font-size:14px;color:var(--ink-2);font-weight:500}
+
+/* coverage */
+.coverage{background:var(--lav)}
+.grid5{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+.area{grid-column:span 2;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px 28px 28px;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s,border-color .3s}
+.area:nth-child(4),.area:nth-child(5){grid-column:span 3}
+.area:hover{transform:translateY(-4px);box-shadow:0 24px 50px -24px rgba(106,43,217,.35);border-color:var(--pill)}
+.area .ic{width:58px;height:58px;border-radius:14px;background:var(--lav-2);display:grid;place-items:center;color:var(--plum);margin-bottom:22px}
+.area .ic svg{width:30px;height:30px}
+.area .n{font-family:var(--display);font-size:18px;color:var(--cyan);font-weight:800}
+.area h3{font-size:21px;font-weight:800;line-height:1.25;margin:4px 0 10px;letter-spacing:-.3px}
+.area p{color:var(--ink-2);font-size:15.5px;flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{background:var(--lav);border:1px solid var(--line);font-size:12.5px;font-weight:700;color:var(--ink-2);padding:6px 11px;border-radius:999px}
+.chip.t{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--violet);letter-spacing:.5px}
+
+/* approach */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.step{padding:34px 28px 36px;border-right:1px solid var(--line);position:relative}
+.step:last-child{border-right:0}
+.step .n{font-family:var(--display);font-weight:800;font-size:64px;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.step h3{font-size:19px;font-weight:800;margin:18px 0 8px}
+.step p{font-size:15px;color:var(--ink-2)}
+.scen{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+.scen > div{border-radius:var(--radius);padding:28px 30px;border:2px solid}
+.bull{border-color:#BBE5C8 !important;background:#F3FBF5}
+.bear{border-color:#F7C3CF !important;background:#FEF4F6}
+.scen .k{font-size:13px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase}
+.bull .k{color:var(--up)}.bear .k{color:var(--down)}
+.scen b{display:block;font-family:var(--display);font-size:44px;font-weight:800;line-height:1.05;margin:6px 0 6px}
+.bull b{color:var(--up)}.bear b{color:var(--down)}
+.scen p{color:var(--ink-2);font-size:15px}
+.panel{margin-top:20px;background:linear-gradient(110deg,var(--plum),#5B1A9E);color:#fff;border-radius:var(--radius);padding:30px 34px;display:flex;align-items:center;gap:28px}
+.panel svg{width:56px;height:56px;flex:none}
+.panel .div{width:1px;align-self:stretch;background:rgba(255,255,255,.3)}
+.panel p{font-size:19px;line-height:1.5;font-weight:500}
+
+/* research */
+.research{background:var(--lav)}
+.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.post{background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+.post:hover{transform:translateY(-6px);box-shadow:0 30px 60px -28px rgba(62,18,117,.45)}
+.post .img{aspect-ratio:4/3;overflow:hidden;background:var(--lav-2)}
+.post .img img{width:100%;height:100%;object-fit:cover;object-position:center 12%;transition:transform .6s}
+.post:hover .img img{transform:scale(1.04)}
+.post .meta{padding:24px 26px 26px;display:flex;flex-direction:column;flex:1}
+.post .row{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:700;color:var(--ink-3)}
+.post .type{background:var(--pill);color:var(--ink);padding:5px 10px;border-radius:7px;letter-spacing:.8px;text-transform:uppercase;font-size:11px;font-weight:800}
+.post h3{font-size:21px;font-weight:800;line-height:1.25;margin:16px 0 10px;letter-spacing:-.3px}
+.post p{color:var(--ink-2);font-size:15px;flex:1}
+.post .more{margin-top:20px;font-weight:800;font-size:14px;color:var(--violet);display:inline-flex;align-items:center;gap:8px}
+.post .more svg{width:16px;height:16px;transition:transform .2s}
+.post:hover .more svg{transform:translateX(4px)}
+.research-foot{display:flex;justify-content:center;margin-top:48px}
+
+/* insights */
+.insights{padding:0;position:relative;margin-top:-1px}
+.insights-box{background:linear-gradient(120deg,#2A0D4E 0%,var(--plum) 45%,#7A1A9E 100%);border-radius:28px;padding:72px 64px;color:#fff;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;position:relative;overflow:hidden;margin-top:-60px}
+.insights-box::before{content:"";position:absolute;inset:-40% -10% auto 45%;height:520px;background-image:radial-gradient(rgba(255,255,255,.14) 1.4px,transparent 1.6px);background-size:16px 16px;transform:rotate(-12deg);mask-image:radial-gradient(ellipse,#000 10%,transparent 65%);-webkit-mask-image:radial-gradient(ellipse,#000 10%,transparent 65%)}
+.insights-box > *{position:relative}
+.insights .tag{background:rgba(255,255,255,.14);color:#fff}
+.insights h2{font-family:var(--display);font-weight:800;font-size:clamp(40px,5vw,64px);line-height:.95;text-transform:uppercase;margin:18px 0 16px}
+.insights h2 span{color:#F48BD0}
+.insights p{color:#D9CCF0;font-size:17px}
+.form{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:28px}
+.form label{display:block;font-size:13px;font-weight:700;letter-spacing:.5px;color:#D9CCF0;margin-bottom:10px}
+.form .in{display:flex;gap:10px}
+.form input{flex:1;min-width:0;background:#fff;border:0;border-radius:12px;padding:15px 16px;font:500 15px var(--sans);color:var(--ink);outline:none}
+.form input:focus{box-shadow:0 0 0 3px var(--cyan)}
+.form .btn{background:var(--magenta);color:#fff}
+.form .btn:hover{background:#C3117F}
+.form ul{list-style:none;margin-top:20px;display:grid;gap:10px}
+.form li{display:flex;gap:10px;align-items:center;font-size:14.5px;color:#EDE4FA}
+.form li i{flex:none;width:22px;height:22px;border-radius:6px;background:rgba(255,255,255,.14);display:grid;place-items:center}
+.form li i svg{width:13px;height:13px}
+.form .msg{font-size:14px;margin-top:12px;min-height:20px;color:#7FE3F2;font-weight:600}
+.form .msg.err{color:#FDA4C6}
+
+/* contact */
+.contact{padding:110px 0 120px}
+.contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.who{display:grid;gap:12px;margin-top:32px}
+.who div{display:flex;gap:16px;align-items:center;background:var(--lav);border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-weight:700}
+.who div i{flex:none;width:40px;height:40px;border-radius:10px;background:#fff;display:grid;place-items:center;color:var(--violet)}
+.who div i svg{width:20px;height:20px}
+.who small{display:block;font-weight:500;color:var(--ink-2);font-size:14px}
+.channels{display:grid;gap:14px}
+.channel{display:flex;align-items:center;gap:18px;border:1.5px solid var(--line);border-radius:var(--radius);padding:22px 24px;transition:border-color .2s,transform .2s,background .2s}
+.channel:hover{border-color:var(--violet);transform:translateX(4px);background:var(--lav)}
+.channel .ic{flex:none;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--ink);color:#fff}
+.channel .ic svg{width:22px;height:22px}
+.channel.mail .ic{background:var(--grad)}
+.channel b{display:block;font-size:17px}
+.channel span{color:var(--ink-2);font-size:14.5px}
+.channel .arr{margin-left:auto;color:var(--violet)}
+.channel .arr svg{width:20px;height:20px}
+
+/* footer */
+footer{background:var(--ink);color:#CBBEE6;padding:72px 0 36px;position:relative}
+footer::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--grad)}
+footer .logo span{color:#fff}
+.foot-top{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:48px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.12)}
+.foot-top p{margin-top:18px;font-size:15px;max-width:360px}
+footer h4{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#fff;margin-bottom:16px}
+footer ul{list-style:none;display:grid;gap:10px;font-size:15px}
+footer ul a:hover{color:#F48BD0}
+.disclaimer{font-size:13px;line-height:1.65;color:#9C8DBB;margin-top:32px;max-width:920px}
+.foot-bot{display:flex;justify-content:space-between;gap:20px;margin-top:24px;font-size:13px;color:#9C8DBB}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.ticker-track{animation:none}html{scroll-behavior:auto}}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero .wrap,.about .wrap,.contact .wrap,.insights-box{grid-template-columns:1fr}
+  .stack{height:480px;max-width:520px;margin:0 auto;width:100%}
+  .grid5{grid-template-columns:1fr 1fr}
+  .area,.area:nth-child(4),.area:nth-child(5){grid-column:span 1}
+  .area:nth-child(5){grid-column:span 2}
+  .steps{grid-template-columns:1fr 1fr}
+  .step:nth-child(2){border-right:0}
+  .step:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .posts{grid-template-columns:1fr 1fr}
+  .foot-top{grid-template-columns:1fr 1fr}
+  .foot-top > div:first-child{grid-column:span 2}
+  .sec-head{flex-direction:column;align-items:flex-start;gap:16px}
+  .about .wrap{gap:48px}
+}
+@media (max-width:760px){
+  .wrap{padding:0 20px}
+  .nav ul,.nav .btn{display:none}
+  .menu-btn{display:block}
+  .nav.open ul{display:flex;flex-direction:column;gap:0;position:absolute;top:76px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);padding:8px 20px 16px}
+  .nav.open ul li a{display:block;padding:14px 0;border-bottom:1px solid var(--lav-2);font-size:16px}
+  .hero{padding:48px 0 80px}
+  .hero h1{letter-spacing:-1.5px}
+  .hl{padding:4px 14px 6px}
+  .hero p.lead{font-size:17px}
+  .stack{height:400px}
+  .stack .card{width:210px}.stack .c3{width:230px}
+  .stack .c1{left:0}.stack .c2{right:0}
+  .float{padding:10px 12px}.float b{font-size:18px}
+  .f1{left:0;bottom:30px}.f2{right:0;bottom:80px}
+  section{padding:84px 0}
+  .grid5,.posts,.scen{grid-template-columns:1fr}
+  .area:nth-child(5){grid-column:span 1}
+  .steps{grid-template-columns:1fr}
+  .step{border-right:0;border-bottom:1px solid var(--line)}
+  .step:last-child{border-bottom:0}
+  .panel{flex-direction:column;align-items:flex-start;gap:18px;padding:26px}
+  .panel .div{display:none}
+  .insights-box{padding:44px 24px;border-radius:22px;margin-top:-40px}
+  .form .in{flex-direction:column}
+  .facts{grid-template-columns:1fr 1fr}
+  .quote blockquote{font-size:36px}
+  .foot-top{grid-template-columns:1fr}
+  .foot-top > div:first-child{grid-column:span 1}
+  .foot-bot{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<!-- Reusable logo mark -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="lg" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#6A2BD9"/><stop offset=".6" stop-color="#9B2BD0"/><stop offset="1" stop-color="#E0189B"/>
+    </linearGradient>
+    <symbol id="mark" viewBox="0 0 108 48">
+      <path fill="url(#lg)" d="M0 18h16l10 14-10 14H0l10-14zM24 18h16l10 14-10 14H24l10-14zM48 46h16l28-24 8 8 4-30-28 7 8 7z"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="Outlier Capital home">
+      <svg><use href="#mark"/></svg>
+      <span>OUTLIER<br>CAPITAL</span>
+    </a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#coverage">Coverage</a></li>
+      <li><a href="#approach">Approach</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#insights" class="btn btn-dark">Get market insights</a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false" id="menuBtn"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-dots"></div>
+  <div class="wrap">
+    <div>
+      <span class="tag">Financial market intelligence</span>
+      <h1>Identifying outliers<br><span class="hl"><span>before the market reprices</span></span></h1>
+      <div class="cyan-bar"></div>
+      <p class="lead">Outlier Capital is an investment research firm built on <em>precision in asymmetry</em>: finding the companies, assets and trends the market hasn't priced yet across equities, crypto, frontier tech and macro.</p>
+      <div class="cta-row">
+        <a href="#research" class="btn btn-primary">Explore our research <svg><use href="#arrow"/></svg></a>
+        <a href="#contact" class="btn btn-ghost">Contact our team</a>
+      </div>
+    </div>
+    <div class="stack" aria-hidden="true">
+      <div class="card c1"><img src="assets/post-bitcoin-below-50k.webp" alt=""></div>
+      <div class="card c2"><img src="assets/post-chip-stocks.webp" alt=""></div>
+      <div class="card c3"><img src="assets/post-ai-reality-check.webp" alt=""></div>
+      <div class="float f1">BTC · 04 Dec<b>$49,752</b><span class="chg">▼ −7.4%</span></div>
+      <div class="float f2">U.S. 10-year<b>Above 5%</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER: figures taken from Outlier Capital's own December 2026 posts. Update or remove as new posts go out. -->
+<div class="ticker" aria-label="Recent figures from our market insights">
+  <div class="ticker-inner">
+    <div class="ticker-label">From our latest insights</div>
+    <div class="ticker-track">
+      <div class="tick"><span class="s">BTC</span>$49,752 <span class="dn">▼ 7.4%</span><span class="d">04 Dec</span></div>
+      <div class="tick"><span class="s">DOW</span><span class="up">▲ 0.6%</span><span class="d">02 Dec</span></div>
+      <div class="tick"><span class="s">NASDAQ</span><span class="dn">▼ 0.4%</span><span class="d">02 Dec</span></div>
+      <div class="tick"><span class="s">US 10Y</span>Above 5%<span class="d">01 Dec</span></div>
+      <div class="tick"><span class="s">BTC ETFs</span><span class="dn">$715.6M outflows</span><span class="d">03 Dec</span></div>
+      <div class="tick"><span class="s">FED</span>Rate decision<span class="d">09 Dec</span></div>
+      <div class="tick"><span class="s">BTC</span>$49,752 <span class="dn">▼ 7.4%</span><span class="d">04 Dec</span></div>
+      <div class="tick"><span class="s">DOW</span><span class="up">▲ 0.6%</span><span class="d">02 Dec</span></div>
+      <div class="tick"><span class="s">NASDAQ</span><span class="dn">▼ 0.4%</span><span class="d">02 Dec</span></div>
+      <div class="tick"><span class="s">US 10Y</span>Above 5%<span class="d">01 Dec</span></div>
+      <div class="tick"><span class="s">BTC ETFs</span><span class="dn">$715.6M outflows</span><span class="d">03 Dec</span></div>
+      <div class="tick"><span class="s">FED</span>Rate decision<span class="d">09 Dec</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="rv">
+      <div class="num">01</div>
+      <h2 class="h2">Who<br><span class="v">we are</span></h2>
+      <div class="quote">
+        <div class="k">Our principle</div>
+        <blockquote>Precision in asymmetry.</blockquote>
+        <cite>The biggest opportunities sit at the edges, in what the market hasn't priced yet.</cite>
+      </div>
+    </div>
+    <div class="body rv">
+      <p>Outlier Capital is a financial market intelligence and investment research firm focused on identifying outliers before the market reprices.</p>
+      <p>We analyse publicly traded companies, digital assets, emerging technologies and the macroeconomic forces that move capital, from AI and quantum computing to monetary policy and institutional flows.</p>
+      <p>For every opportunity, we build a clear investment thesis, map the bullish and bearish scenarios, identify the catalysts and track the outcome. The result is research that helps investors, institutions and partners see asymmetry clearly and make better-informed decisions.</p>
+      <div class="facts">
+        <div class="fact"><b>5</b><span>Research disciplines</span></div>
+        <div class="fact"><b>Stocks → Crypto</b><span>Full-market coverage</span></div>
+        <div class="fact"><b>Bull / Bear</b><span>Scenarios on every thesis</span></div>
+        <div class="fact"><b>Weekly</b><span>Market insights</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COVERAGE -->
+<section class="coverage" id="coverage">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><div class="num">02</div><h2>What we<br><span class="v">cover</span></h2></div>
+      <p>Five research disciplines, one lens: where is the market wrong, and what will make it reprice?</p>
+    </div>
+    <div class="grid5">
+      <article class="area rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/><path d="M16 8h3v3"/></svg></div>
+        <span class="n">01</span>
+        <h3>Equity research and stock analysis</h3>
+        <p>Analysing public companies, identifying undervalued or overvalued stocks, building investment theses and monitoring price action.</p>
+        <div class="chips"><span class="chip t">ASTS</span><span class="chip t">RGTI</span><span class="chip t">QBTS</span><span class="chip t">IONQ</span></div>
+      </article>
+      <article class="area rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 7.5h4a2.25 2.25 0 010 4.5h-4zM9.5 12h4.5a2.25 2.25 0 010 4.5H9.5zM9.5 7.5v9M11 6v1.5M11 16.5V18"/></svg></div>
+        <span class="n">02</span>
+        <h3>Cryptocurrency and digital assets</h3>
+        <p>Tracking crypto market structure, liquidity, ETF flows and the emerging trends shaping digital assets.</p>
+        <div class="chips"><span class="chip t">BTC</span><span class="chip">Liquidity</span><span class="chip">ETF flows</span></div>
+      </article>
+      <article class="area rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></div>
+        <span class="n">03</span>
+        <h3>Technology and innovation</h3>
+        <p>Finding investment opportunities in the technologies reshaping the economy, before they're consensus.</p>
+        <div class="chips"><span class="chip">AI</span><span class="chip">Quantum</span><span class="chip">Semiconductors</span><span class="chip">Robotics</span></div>
+      </article>
+      <article class="area rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M4 10h16M12 3l9 5H3z"/><path d="M6 10v8M10 10v8M14 10v8M18 10v8"/></svg></div>
+        <span class="n">04</span>
+        <h3>Macroeconomic and institutional research</h3>
+        <p>Monitoring monetary policy, bond yields, economic indicators, capital flows and the institutional activity that moves markets.</p>
+        <div class="chips"><span class="chip">Federal Reserve</span><span class="chip">Treasury yields</span><span class="chip">Capital flows</span><span class="chip">Sector rotation</span></div>
+      </article>
+      <article class="area rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/><path d="M12 12l7-7M16 5h3v3"/></svg></div>
+        <span class="n">05</span>
+        <h3>Investment strategy and market intelligence</h3>
+        <p>Identifying catalysts, evaluating risk, building bullish and bearish scenarios and tracking how every call plays out.</p>
+        <div class="chips"><span class="chip">Catalysts</span><span class="chip">Risk</span><span class="chip">Bull / Bear cases</span><span class="chip">Outcome tracking</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- APPROACH -->
+<section id="approach">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><div class="num">03</div><h2>How we<br><span class="v">work</span></h2></div>
+      <p>A disciplined process for every idea, from first signal to final outcome.</p>
+    </div>
+    <div class="steps rv">
+      <div class="step"><div class="n">01</div><h3>Spot the outlier</h3><p>Screen markets, data and news flow for mispricings the crowd hasn't caught yet.</p></div>
+      <div class="step"><div class="n">02</div><h3>Build the thesis</h3><p>Pressure-test fundamentals, valuation and catalysts until the case is clear.</p></div>
+      <div class="step"><div class="n">03</div><h3>Map the scenarios</h3><p>Lay out the bull and bear cases, the risks, and what would change our view.</p></div>
+      <div class="step"><div class="n">04</div><h3>Track the outcome</h3><p>Follow every call through to the result, openly and without hindsight.</p></div>
+    </div>
+    <div class="scen rv">
+      <div class="bull"><div class="k">▲ Bull case</div><b>What has to go right</b><p>The catalysts, growth drivers and re-rating triggers that would prove the thesis.</p></div>
+      <div class="bear"><div class="k">▼ Bear case</div><b>What could go wrong</b><p>The risks, invalidation points and market conditions that would break it.</p></div>
+    </div>
+    <div class="panel rv">
+      <svg viewBox="0 0 56 56" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 48h8V36H8zM22 48h8V28h-8zM36 48h8V20h-8z" fill="#fff" stroke="none"/><path d="M8 26C20 22 32 14 46 6M38 6h8v8"/></svg>
+      <div class="div"></div>
+      <p>Markets may stay volatile in the short term, but the long-term outlook still depends on earnings, growth and policy. That's where we focus.</p>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section class="research" id="research">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><div class="num">04</div><h2>Latest<br><span class="v">research</span></h2></div>
+      <p>Our market insights, published weekly. Clear breakdowns of what's moving markets and what it means for investors.</p>
+    </div>
+    <div class="posts">
+      <a class="post rv" href="https://www.instagram.com/outlier_capital/" target="_blank" rel="noopener">
+        <div class="img"><img src="assets/post-chip-stocks.webp" alt="Outlier Capital Market Explainer: Why chip stocks are slipping while the Dow climbs" loading="lazy"></div>
+        <div class="meta">
+          <div class="row"><span class="type">Market explainer</span><span>Dec 2026</span></div>
+          <h3>Why chip stocks are slipping while the Dow climbs</h3>
+          <p>Treasury yields back above 5% and a rotation out of crowded AI trades. Capital may be rotating, not exiting.</p>
+          <span class="more">Read on Instagram <svg><use href="#arrow"/></svg></span>
+        </div>
+      </a>
+      <a class="post rv" href="https://www.instagram.com/outlier_capital/" target="_blank" rel="noopener">
+        <div class="img"><img src="assets/post-bitcoin-below-50k.webp" alt="Outlier Capital Market Update: Bitcoin falls below $50,000" loading="lazy"></div>
+        <div class="meta">
+          <div class="row"><span class="type">Market update</span><span>04 Dec 2026</span></div>
+          <h3>Bitcoin falls below $50,000</h3>
+          <p>ETF outflows, rising liquidations and quantum-security concerns. What's driving the sell-off, and what it means.</p>
+          <span class="more">Read on Instagram <svg><use href="#arrow"/></svg></span>
+        </div>
+      </a>
+      <a class="post rv" href="https://www.instagram.com/outlier_capital/" target="_blank" rel="noopener">
+        <div class="img"><img src="assets/post-ai-reality-check.webp" alt="Outlier Capital Market Explainer: AI stocks are facing a reality check" loading="lazy"></div>
+        <div class="meta">
+          <div class="row"><span class="type">Market explainer</span><span>Dec 2026</span></div>
+          <h3>AI stocks are facing a reality check</h3>
+          <p>NVIDIA's delayed filing, OpenAI's revenue miss and the Fed. Why investors are questioning the AI trade.</p>
+          <span class="more">Read on Instagram <svg><use href="#arrow"/></svg></span>
+        </div>
+      </a>
+    </div>
+    <div class="research-foot rv"><a href="https://www.instagram.com/outlier_capital/" target="_blank" rel="noopener" class="btn btn-primary">See all research <svg><use href="#arrow"/></svg></a></div>
+  </div>
+</section>
+
+<!-- INSIGHTS SIGNUP -->
+<section class="insights" id="insights">
+  <div class="wrap">
+    <div class="insights-box rv">
+      <div>
+        <span class="tag">Market insights</span>
+        <h2>Beyond the <span>headlines.</span></h2>
+        <p>Get our weekly breakdown of the moves that matter, across stocks, crypto, AI and macro, delivered straight to your inbox.</p>
+      </div>
+      <!-- TODO: connect to a newsletter provider (e.g. Beehiiv, Substack, ConvertKit) by setting the form action. -->
+      <form class="form" id="signup" novalidate>
+        <label for="email">Your email address</label>
+        <div class="in">
+          <input id="email" type="email" placeholder="name@company.com" autocomplete="email" required>
+          <button class="btn" type="submit">Subscribe</button>
+        </div>
+        <div class="msg" id="msg" role="status"></div>
+        <ul>
+          <li><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></i>Weekly market explainers</li>
+          <li><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></i>Breaking market updates</li>
+          <li><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></i>No spam. Unsubscribe anytime.</li>
+        </ul>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="rv">
+      <div class="num">05</div>
+      <h2 class="h2">Contact<br><span class="v">our team</span></h2>
+      <p style="color:var(--ink-2);font-size:17px;margin-top:20px;max-width:460px">We work with institutions, companies and partners who want independent, research-driven market intelligence.</p>
+      <div class="who">
+        <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M4 10h16M12 3l9 5H3zM6 10v8M10 10v8M14 10v8M18 10v8"/></svg></i><span>Institutional enquiries<small>Research access and market intelligence</small></span></div>
+        <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2M3 13h18"/></svg></i><span>Corporate enquiries<small>Industry and company research</small></span></div>
+        <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12l3 3 5-6"/><circle cx="12" cy="12" r="9"/></svg></i><span>Partnerships<small>Media, content and strategic collaborations</small></span></div>
+      </div>
+    </div>
+    <div class="channels rv">
+      <!-- TODO: replace with the real contact email -->
+      <a class="channel mail" href="mailto:contact@outliercapital.com">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+        <span><b>Email us</b><span>contact@outliercapital.com</span></span>
+        <span class="arr"><svg><use href="#arrow"/></svg></span>
+      </a>
+      <a class="channel" href="https://x.com/_outliercapital" target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.77zm-1.08 16.18h1.7L7.4 4.73H5.58z"/></svg></span>
+        <span><b>Follow on X</b><span>@_outliercapital</span></span>
+        <span class="arr"><svg><use href="#arrow"/></svg></span>
+      </a>
+      <a class="channel" href="https://www.instagram.com/outlier_capital/" target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span>
+        <span><b>Follow on Instagram</b><span>@outlier_capital</span></span>
+        <span class="arr"><svg><use href="#arrow"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <a href="#top" class="logo"><svg><use href="#mark"/></svg><span>OUTLIER<br>CAPITAL</span></a>
+        <p>Precision in asymmetry. Financial market intelligence and investment research, identifying outliers before the market reprices.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul><li><a href="#about">About</a></li><li><a href="#coverage">Coverage</a></li><li><a href="#approach">Approach</a></li><li><a href="#research">Research</a></li></ul>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <ul><li><a href="#insights">Market insights</a></li><li><a href="#contact">Contact</a></li><li><a href="https://x.com/_outliercapital" target="_blank" rel="noopener">X / Twitter</a></li><li><a href="https://www.instagram.com/outlier_capital/" target="_blank" rel="noopener">Instagram</a></li></ul>
+      </div>
+    </div>
+    <p class="disclaimer">Disclaimer: All content published by Outlier Capital is for informational and educational purposes only and does not constitute investment, financial, legal or tax advice, or a recommendation to buy or sell any security or digital asset. Investing involves risk, including possible loss of principal. Past performance is not indicative of future results. Always do your own research and consult a licensed professional before making investment decisions.</p>
+    <div class="foot-bot"><span>© <span id="yr">2026</span> Outlier Capital. All rights reserved.</span><span>Outlier Capital · Market Insights</span></div>
+  </div>
+</footer>
+
+<script>
+const nav=document.getElementById('nav'),menuBtn=document.getElementById('menuBtn');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>10),{passive:true});
+menuBtn.addEventListener('click',()=>{const o=nav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',o)});
+nav.querySelectorAll('ul a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menuBtn.setAttribute('aria-expanded',false)}));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(el.parentElement.classList.contains('grid5')||el.parentElement.classList.contains('posts')?(i%3)*90:0)+'ms';io.observe(el)});
+document.getElementById('yr').textContent=new Date().getFullYear();
+const f=document.getElementById('signup'),em=document.getElementById('email'),msg=document.getElementById('msg');
+em.addEventListener('input',()=>{msg.textContent='';msg.className='msg'});
+f.addEventListener('submit',e=>{e.preventDefault();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())){msg.textContent='Enter a valid email address.';msg.className='msg err';return}
+  msg.textContent="You're on the list. Watch your inbox for our next market insights.";msg.className='msg';f.reset();
+});
+</script>
+</body>
+</html>
